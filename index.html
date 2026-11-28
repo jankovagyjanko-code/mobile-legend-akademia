@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/jpeg;base64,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">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Legend Akadémia">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#6d3df5">
+<title>Legend Akadémia – Mobile Legends oktatás</title>
+<style>
+:root{--bg:#f5f3f9;--card:#fff;--tx:#1c1a24;--mu:#6a6676;--ac:#6d3df5;--ac2:#f5a623;--bd:#e2deea;--ok:#1f9d55;--bad:#d64545;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13111a;--card:#1f1c2a;--tx:#f1eef8;--mu:#9b96a9;--ac:#8d68ff;--ac2:#ffc04d;--bd:#312d41;--ok:#3ddc84;--bad:#ff6b6b}}
+:root[data-theme="dark"]{--bg:#13111a;--card:#1f1c2a;--tx:#f1eef8;--mu:#9b96a9;--ac:#8d68ff;--ac2:#ffc04d;--bd:#312d41;--ok:#3ddc84;--bad:#ff6b6b}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:560px;margin:0 auto;padding:12px 12px 90px;line-height:1.45}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:20px;margin:0}
+.tag{color:var(--mu);font-size:13px;margin:2px 0 10px}
+.share{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 10px;font-size:13px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:6px 0;font-size:14px}
+.chip{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;background:var(--bd);color:var(--mu);margin-bottom:6px}
+.les{display:flex;gap:10px;align-items:center;cursor:pointer}
+.les .e{font-size:26px}.les .m{flex:1}.les b{display:block;font-size:15px}.les span{font-size:12px;color:var(--mu)}
+.done{color:var(--ok);font-weight:700}
+.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--ac);color:#fff;font-weight:700;font-size:14px;cursor:pointer;width:100%;margin-top:8px;text-decoration:none;display:block;text-align:center}
+.btn.alt{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+.btn:disabled{opacity:.5}
+.opt{display:block;width:100%;text-align:left;padding:11px;margin-top:8px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:14px;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.bar{height:9px;background:var(--bd);border-radius:6px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ac2);transition:width .3s}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.stats div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:20px;color:var(--ac2)}.stats small{color:var(--mu);font-size:11px}
+select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:14px}
+ul{padding-left:18px;margin:6px 0;font-size:14px}
+.price{font-size:22px;font-weight:800;color:var(--ac2)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav div{display:flex;width:100%;max-width:560px}
+nav button{flex:1;border:0;background:none;color:var(--mu);font-size:11px;padding:6px 2px;cursor:pointer}
+nav button b{display:block;font-size:20px;font-weight:400}
+nav button.on{color:var(--ac);font-weight:700}
+.note{font-size:11px;color:var(--mu);margin-top:14px}
+</style>
+</head>
+<body>
+<header><div style="display:flex;align-items:center;gap:8px"><img src="data:image/jpeg;base64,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" width="40" height="40" alt="Logó" style="border-radius:10px;display:block"><h1 id="bn"></h1></div><button class="share" onclick="share()">🔗 Ajánlom</button></header>
+<div class="tag" id="bt"></div>
+<main id="app"></main>
+<div id="sh" onclick="if(event.target===this)closeSh()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;align-items:center;justify-content:center;padding:16px"><div class="card" style="width:100%;max-width:420px;margin:0"><h3>🔗 Ajánlom másoknak</h3><p>Másold ki a linket, vagy küldd el közvetlenül:</p><input id="shu" readonly onfocus="this.select()" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:13px"><button class="btn" id="shc" onclick="copyLink()">📋 Link másolása</button><a class="btn alt" id="sht" target="_blank" rel="noopener">✈️ Küldés Telegramon</a><a class="btn alt" id="shw" target="_blank" rel="noopener">💬 Küldés WhatsAppon</a><button class="btn alt" onclick="closeSh()">Bezár</button></div></div>
+<nav><div id="nav"></div></nav>
+
+<script>
+/* ===== A TE VÁLLALKOZÁSOD ADATAI – ezeket írd át ===== */
+const BRAND={name:"⚔️ Legend Akadémia",tag:"Tanulj, fejlődj, emelkedj a ranglétrán",coach:"Kovács János",contact:"https://t.me/odette_tutorial"};
+const PKG=[
+ {n:"Ingyenes",p:"0 Ft",l:["Alap leckék, kvíz és heti kihívás","Haladáskövetés","Rangalapú fejlődési terv"]},
+ {n:"Prémium",p:"1 990 Ft / hó",l:["Heti új leckék és kihívások","Meccselemzési checklist","Zárt közösség"]},
+ {n:"1:1 edzés",p:"Megbeszélés alapján",l:["Személyes meccselemzés","Egyéni fejlődési terv","Élő képernyőmegosztás","Időpont és ár: egyeztetés Telegramon"]}
+];
+/* ===================================================== */
+
+const LES=[
+{id:"a",e:"🗺️",t:"A térkép és a sávok",g:"Alapok",b:["A pálya három fő sávból áll: EXP sáv, arany sáv és középső sáv, köztük a dzsungel.","Az EXP sávban általában harcos vagy tank áll, az arany sávban lövész és támogató, középen varázsló. A dzsungelben a vadász farmol és célpontokat szerez.","Szabály: tudd, hol a csapatod nagyobb része, és hol van a legközelebbi harc."]},
+{id:"b",e:"🎭",t:"Szerepkörök kiválasztása",g:"Alapok",b:["Hat szerepkör van: tank, harcos, bérgyilkos, varázsló, lövész és támogató.","Tank és támogató: kezdeményez, véd, látást ad. Harcos: kiegyensúlyozott. Bérgyilkos: gyors kill a gyenge célokra. Varázsló: robbanó sebzés. Lövész: tartós sebzés a háttérből.","Tipp: kezdetben egy szerepkörből tanulj meg 2–3 hőst alaposan, ne kapkodj mindenhez."]},
+{id:"c",e:"💰",t:"Farm és gazdaság",g:"Alapok",b:["Az arany és a tapasztalat adja az erődet. A minyonok utolsó ütésének megszerzése (last hit) rengeteget számít.","Ne csak a gyilkosságokat hajszold: egy jól farmoló játékos gyakran erősebb, mint aki sokat hal meg.","Gyakorlat: egy meccsen figyeld, hány minyont ütöttél le, és próbáld minden meccsen javítani."]},
+{id:"d",e:"🐢",t:"Célpontok: Teknős és Úr",g:"Közép",b:["A Teknős és az Úr nagy előnyt adnak: arany, fal-bontás és nyomás. A megjelenési időket a frissítések változtathatják, ezért mindig ellenőrizd a játékon belüli információt.","Mielőtt a célpont megjelenik, készülj: lásd a sávokat, told ki a minyonokat, gyűjtsd a csapatot.","Soha ne kezdd el a célpontot, ha nem látod, hol vannak az ellenfelek."]},
+{id:"e",e:"👀",t:"Minitérkép és tudatosság",g:"Közép",b:["Szokj rá, hogy 2–3 másodpercenként ránézel a minitérképre. Ez a leggyorsabb módja a fejlődésnek.","Ha eltűnik egy ellenfél a sávodból, valószínűleg mozog: hátrálj, vagy készülj a gankra.","Pingeld a veszélyt, ha látod, mielőtt a csapattársad észreveszi."]},
+{id:"f",e:"💬",t:"Csapatmunka és kommunikáció",g:"Közép",b:["Rövid, tiszta jelzések: célpont, veszély, visszavonulás. Ne vitatkozz csetben.","Hibáztatás helyett kérdezz: „Mit csináljunk legközelebb?”. Ez a csapat nyerési esélyét növeli.","Ha egy csapattárs rosszul játszik, a legjobb válasz: te játssz jobban, és vidd magaddal a csapatot."]},
+{id:"g",e:"🛒",t:"Vételi sorrend és alkalmazkodás",g:"Haladó",b:["Ne vedd ugyanazt a sorrendet minden meccsen. Nézd, mit vesznek az ellenfelek, és ehhez igazítsd a védekező vagy támadó tárgyakat.","Ha sokat sebeznek, vegyél védelmet. Ha kemények a tankek, vegyél áttörő tárgyakat.","Fontos: a tárgyak és hősök egyensúlya változik, ezért a pontos build-ekért mindig nézd az aktuális frissítést."]},
+{id:"h",e:"🧘",t:"Mentalitás és rangsorolás",g:"Haladó",b:["Három vesztes meccs után szünet. A „tilt” (indulat) a legnagyobb rangellenség.","Rangsoroláshoz tarts 2–3 megbízható hőst, tanuld ki a gyenge pontjaikat is.","Mérj: heti 5 meccs után írd le, mi volt a leggyakoribb hiba. Egyet javíts, ne tízet egyszerre."]}
+];
+const POOL=[
+{q:"Melyik NEM szerepkör a játékban?",o:["Tank","Támogató","Építő","Lövész"],a:2,x:"Hat szerepkör van: tank, harcos, bérgyilkos, varázsló, lövész, támogató."},
+{q:"Mi a last hit lényege?",o:["Az utolsó ütés megszerzése a minyonon az aranyért","A torony lerombolása","A hős meggyilkolása","A célpont ellopása"],a:0,x:"A minyon utolsó ütése adja az aranyat, ezért a farm kulcsfontosságú."},
+{q:"Milyen gyakran érdemes a minitérképre nézni?",o:["Soha, a harc fontosabb","Csak ha hal a csapat","2–3 másodpercenként","Meccsenként egyszer"],a:2,x:"A rendszeres térképnézés segít elkerülni a gankokat."},
+{q:"Mit tegyél, ha eltűnik az ellenfél a sávodból?",o:["Továbbra is előre megyek","Óvatosabb leszek, mert gankolni jöhet","Elhagyom a sávot","Kikapcsolom a hangot"],a:1,x:"A hirtelen eltűnés gyakran mozgást jelent: legyen előre mért tartalékod."},
+{q:"Mi a legjobb válasz a hibázó csapattársra?",o:["Hosszú csetes vita","Rá kell pingelni folyton","Kérdezek és javaslok, majd jobban játszom","Szándékosan nem segítek"],a:2,x:"A pozitív hozzáállás a csapat nyerési esélyét növeli."},
+{q:"Mit tegyél, ha az ellenfél sok fizikai sebzést okoz?",o:["Több fizikai védelmet veszek","Nem vásárolok semmit","Csak sebzést veszek","Kilépek"],a:0,x:"A vételt mindig az ellenfél összetételéhez igazítsd."},
+{q:"Mit tegyél három vesztes meccs után?",o:["Folytatom, hogy visszanyerjem","Szünetet tartok","Hőst váltok véletlenszerűen","Új fiókot nyitok"],a:1,x:"A „tilt” elkerülése érdekében a szünet segít."},
+{q:"Mikor kezdj el egy fő célpontot (pl. Úr)?",o:["Ha látom, hol vannak az ellenfelek, és a csapat kész","Mindig azonnal","Ha egyedül vagyok","Csak a meccs végén"],a:0,x:"A célpont akkor éri meg, ha a látás és a csapat megvan."}
+,
+{q:"Mi a gank?",o:["Torony lerombolása","Rajtaütés egy másik sávban lévő ellenfélre","Gyógyítás a csapatnak","Hőscsere a meccs közben"],a:1,x:"A gank során váratlanul érkezel egy másik sávba, hogy kiiktass vagy elűzz egy ellenfelet."},
+{q:"Melyik a legalacsonyabb rang a ranglétrán?",o:["Elit","Mester","Epikus","Warrior (Harcos)"],a:3,x:"A ranglétra a Warrior (Harcos) rangnál kezdődik, és a Mythic (Mitikus) rangig vezet."},
+{q:"Melyik szerepkör kezdeményez és véd leginkább?",o:["Lövész","Tank","Varázsló","Bérgyilkos"],a:1,x:"A tank a frontvonalban kezdeményez, és fogadja a sebzést a csapattársak helyett."},
+{q:"Mit tegyél, ha a csapatod hátrányban van?",o:["Egyedül támadok mélyen az ellenfél területére","Feladom","Kerülöm a kockázatos harcokat, védem a tornyokat, és várom az ellenfél hibáját","Mindenkit kergetek a térképen"],a:2,x:"Hátrányban a védekezés és a türelem a legjobb: az ellenfél hibájára lehet építeni."},
+{q:"Miért fontosak a minyonok?",o:["Aranyat és tapasztalatot adnak, és nyomást jelentenek a tornyokra","Csak díszítik a pályát","Gyógyítják a hősöket","Azonnal megnyerik a meccset"],a:0,x:"A minyonok farmolása adja a fejlődés alapját, a hullámok pedig a tornyokra is nyomást fejtenek ki."},
+{q:"Mikor érdemes visszatérni a bázisra vásárolni?",o:["Mindig a harc közepén","Ha biztonságos, és elég aranyod van egy új tárgyra vagy kevés az életerőd","Soha","Csak a meccs végén"],a:1,x:"A visszatérés akkor jó, ha nincs veszélyben a csapat, és a vásárlás érezhető erőnövekedést ad."},
+{q:"Mire figyelj a hősválasztásnál a csapatban?",o:["Csak a kedvenc hősödre","Hogy legyen tank, sebző és kezdeményező is","Hogy mindenki lövész legyen","Arra, hogy az ellenfél ne lássa"],a:1,x:"A kiegyensúlyozott összeállítás sokat javít a csapatharcok esélyein."},
+{q:"Mit jelent a hero pool?",o:["A hősök vásárlóhelye","Azok a hősök, amelyeket jól ismersz, és megbízhatóan játszol","Az összes elérhető hős","Az ellenfél hősei"],a:1,x:"A szűk, de alaposan megtanult hőskészlet stabilabb rangsorolást ad."},
+{q:"Mit jelent a „tilt”?",o:["Gyors visszatérés","Indulatos, rontott játék a vereségek után","Csapatharc kezdeményezése","Egy tárgyfajta"],a:1,x:"A tilt-ből a szünet és a nyugodt hozzáállás segít kikerülni."},
+{q:"Mikor jó időzítés a csapatharcra?",o:["Ha a csapatod együtt van, és az ellenfél fontos képességei lehasználódtak","Ha egyedül vagy","Ha a minitérképen senkit sem látsz","Ha az ellenfél teljes erőben van"],a:0,x:"Az együttmozgás és az időzítés fontosabb, mint az egyéni bátorság."},
+{q:"Mit érdemes elemezni egy elvesztett meccs után?",o:["Mindent egyszerre","Egy konkrét, ismétlődő hibát","Csak a csapattársak hibáit","Semmit, gyorsan új meccs kell"],a:1,x:"Egy hiba kijavítása meccsenként hosszú távon többet ér, mint tíz egyszerre."},
+{q:"Mi a roam szerepe?",o:["Csak a dzsungelben farmol","A támogató a sávok között mozog, látást ad, és segít a csapattársaknak","A tornyot védi egyedül","A lövész helyettesítése"],a:1,x:"A roam a térképen járva segít a gankokban, a védelemben és a célpontoknál."}
+];
+function newRound(){return POOL.slice().sort(()=>Math.random()-.5).slice(0,10)}
+let QZ=newRound();
+const HER=[
+{n:"Odette",e:"🦢",r:"Varázsló",l:"Középső sáv",t:["Tartsd a távolságot: varázslóként te vagy a csapatharc sebzője, ne a frontvonal.","A nagy hatású képességet csoportosuló ellenfelekre tartogasd, ne egyetlen célpontra.","Farmolj a korai szakaszban, és a harcokhoz akkor csatlakozz, amikor a tank kezdeményez."]},
+{n:"Tigreal",e:"🛡️",r:"Tank",l:"Roam / EXP sáv",t:["Te vagy a kezdeményező: akkor indíts, ha a csapat is közel van.","A nagy képességgel az ellenfeleket a csapatod sebzése elé húzd össze.","Védd a sebzőidet: ha az ellenfél bérgyilkosa ráugrik, fordulj és segíts."]},
+{n:"Franco",e:"⛓️",r:"Tank",l:"Roam",t:["A horog a fő eszközöd: tanuld meg a célzását.","Csak akkor húzd el az ellenfelet, ha a csapat is készen áll a követésre.","Ne ugorj egyedül: az elhúzott ellenfél csak akkor ér valamit, ha a csapat sebez."]},
+{n:"Layla",e:"🎯",r:"Lövész",l:"Arany sáv",t:["Nagy hatótávolság, de lassú: soha ne állj az első sorban.","A korai szakaszban óvatosan farmolj, később vagy erős sebző.","Mindig a csapattársak mögött maradj."]},
+{n:"Gusion",e:"🗡️",r:"Bérgyilkos",l:"Dzsungel / közép",t:["Mobil bérgyilkos: ne a tankot, hanem a hátsó sort célozd.","Várd meg, amíg az ellenfél fontos védő képessége lehasználódik, csak utána ugorj.","Szerezz előnyt farmmal, mielőtt kezdeményezel; kevés védelmed van."]},
+{n:"Eudora",e:"⚡",r:"Varázsló",l:"Középső sáv",t:["Nagy robbanó sebzés rövid idő alatt: ideális gyenge vagy mozgáskeptelen célpontokra.","Törékeny vagy: ne lépj ki a csapat védelméből.","Gyakorold a képességek sorrendjét, hogy gyorsan kombinálj."]},
+{n:"Alucard",e:"🩸",r:"Harcos",l:"EXP sáv / dzsungel",t:["Kitartó harcos: jól bírja a hosszabb összecsapásokat.","Válaszd meg a pillanatot: ne ugorj be, ha több ellenfél van közel.","Figyeld a minitérképet, nehogy körbevegyenek."]},
+{n:"Estes",e:"💚",r:"Támogató",l:"Roam",t:["Gyógyító támogató: a legfontosabb, hogy életben tartsd a sebzőidet.","Figyeld a csapattársak életerőt, a gyógyítást a legfontosabb szereplőre célozd.","Maradj közel, de a frontvonal mögött."]}
+];
+const PLAN={
+"Harcos–Elit":["Tanulj meg 1–2 hőst alaposan","Gyakorold a last hitet minden meccsen","Kerüld a felesleges halált"],
+"Mester–Nagymester":["Nézd rendszeresen a minitérképet","Rotálj a célpontokhoz a csapattal","Alkalmazkodj az ellenfél felépítéséhez"],
+"Epikus–Mitikus":["Időzítsd a csapatharcokat és célpontokat","Építs hősrepertoárt (2–3 megbízható hős)","Elemezd a vesztes meccseket"]
+};
+
+const KEY="legend_akademia_v1";
+let S={done:{},best:0,days:[],plan:"Harcos–Elit"};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+S.chal=S.chal||{};
+const CH=[
+{t:"Farm-hét",d:"Cél: tudatosabb minyonfarm.",k:["Játssz 5 meccset, és mindegyik után írd fel, hány minyont ütöttél le","Egy meccsen próbálj minden elérhető minyont megszerezni a sávodban","Írd le, hol hagytál ki farmot, és mi volt az oka"]},
+{t:"Térkép-hét",d:"Cél: a minitérkép rendszeres nézése.",k:["Egy meccsen 2–3 másodpercenként nézz a minitérképre","Pingeld a veszélyt legalább kétszer meccsenként","Írd le, hány gankot kerültél el, mert időben észrevetted"]},
+{t:"Csapat-hét",d:"Cél: pozitív kommunikáció.",k:["Egyetlen meccsen se hibáztass senkit","Használj rövid jelzéseket: célpont, veszély, visszavonulás","Biztass egy csapattársat, ha rosszul megy neki"]},
+{t:"Hős-hét",d:"Cél: egy hős alapos megtanulása.",k:["Válassz egy hőst, és játssz vele 5 meccset","Írd fel a hős 3 erősségét és 3 gyengeségét","Nézd meg a Hősök fülön a tippeket, és alkalmazz egyet"]},
+{t:"Célpont-hét",d:"Cél: a nagy célpontok előkészítése.",k:["Egy meccsen előre készülj a Teknősre: lásd a sávokat, told ki a minyonokat","Csak akkor kezdd el a célpontot, ha látod az ellenfeleket","Elemezz egy elveszített célpont-harcot"]},
+{t:"Mentalitás-hét",d:"Cél: nyugodt fejjel játszani.",k:["Három vesztes meccs után tarts szünetet","Minden meccs után írj le egy dolgot, amit jól csináltál","Meccsenként csak egy dolgot javíts"]}
+];
+function wk(){return Math.floor(Date.now()/6048e5)}
+function chal(){return CH[wk()%CH.length]}
+function tk(i){const k="w"+wk();S.chal[k]=S.chal[k]||[];const a=S.chal[k],j=a.indexOf(i);if(j<0)a.push(i);else a.splice(j,1);mark();save();r()}
+function chCard(){const c=chal(),d=S.chal["w"+wk()]||[],n=d.length;return `<div class="card"><span class="chip">🔥 Heti kihívás</span><h3>${c.t}</h3><p>${c.d}</p>${c.k.map((x,i)=>`<button class="opt ${d.includes(i)?"ok":""}" onclick="tk(${i})">${d.includes(i)?"✅":"⬜"} ${x}</button>`).join("")}<div class="bar"><i style="width:${Math.round(n/c.k.length*100)}%"></i></div><small>${n===c.k.length?"Kész! Szép munka! 🏆 Jelvényt kaptál, nézd meg a Haladás fülön.":n+" / "+c.k.length+" feladat kész"}</small></div>`}
+function badges(){const w=Object.values(S.chal).filter(a=>a.length>=3).length,n=Object.keys(S.done).length;
+const B=[["🥉","Első kihívás",w>=1,"1 heti kihívás kész"],["🥈","Kitartó",w>=3,"3 heti kihívás kész"],["🥇","Bajnok",w>=6,"6 heti kihívás kész"],["👑","Legenda",w>=10,"10 heti kihívás kész"],["📚","Tudós",n>=LES.length,"Minden lecke kész"],["🧠","Kvíz mester",S.best>=QZ.length,"10/10 egy kvízkörben"]];
+return `<div class="card"><h3>🏅 Jelvények</h3><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">${B.map(b=>`<div style="text-align:center;padding:8px;border-radius:10px;border:1px solid var(--bd);${b[2]?"background:var(--bg)":"opacity:.35"}"><div style="font-size:26px">${b[0]}</div><small><b>${b[1]}</b><br>${b[3]}</small></div>`).join("")}</div></div>`}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function mark(){const d=new Date().toISOString().slice(0,10);if(!S.days.includes(d)){S.days.push(d);S.days=S.days.slice(-60);save()}}
+function streak(){let n=0,d=new Date();while(S.days.includes(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}return n}
+
+let tab="les",hopen=null,open=null,qi=0,qs=0,picked=null,qdone=false;
+const $=id=>document.getElementById(id);
+$("bn").textContent="Legend Akadémia";$("bt").textContent=BRAND.tag;
+const TABS=[["les","📚","Leckék"],["quiz","🧩","Kvíz"],["hero","🦸","Hősök"],["prog","📈","Haladás"],["biz","🎓","Edzés"]];
+function go(t){tab=t;open=null;hopen=null;r()}
+const SHARE_URL=location.href.split("#")[0];
+function share(){const e=encodeURIComponent,t="Tanulj Mobile Legendset a Legend Akadémiával! ";
+ $("shu").value=SHARE_URL;
+ $("sht").href="https://t.me/share/url?url="+e(SHARE_URL)+"&text="+e(t);
+ $("shw").href="https://wa.me/?text="+e(t+SHARE_URL);
+ $("shc").textContent="📋 Link másolása";$("sh").style.display="flex"}
+function closeSh(){$("sh").style.display="none"}
+function copyLink(){const i=$("shu");i.focus();i.select();try{i.setSelectionRange(0,999)}catch(e){}
+ let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+ if(!ok){try{navigator.clipboard.writeText(SHARE_URL);ok=true}catch(e){}}
+ $("shc").textContent=ok?"✅ Másolva!":"Nyomd hosszan a linket, és válaszd a Másolást"}
+function openL(id){open=id;r();window.scrollTo(0,0)}
+function finish(id){S.done[id]=1;mark();save();open=null;r()}
+function pick(i){if(picked!==null)return;picked=i;if(i===QZ[qi].a)qs++;r()}
+function nextQ(){if(qi<QZ.length-1){qi++;picked=null}else{qdone=true;if(qs>S.best)S.best=qs;mark();save()}r()}
+function resetQ(){QZ=newRound();qi=0;qs=0;picked=null;qdone=false;r()}
+function setPlan(v){S.plan=v;save();r()}
+
+function r(){
+ $("nav").innerHTML=TABS.map(t=>`<button class="${tab===t[0]?"on":""}" onclick="go('${t[0]}')"><b>${t[1]}</b>${t[2]}</button>`).join("");
+ const a=$("app");
+ if(tab==="les"){
+  if(open){const l=LES.find(x=>x.id===open);
+   a.innerHTML=`<div class="card"><span class="chip">${l.g}</span><h3>${l.e} ${l.t}</h3>${l.b.map(p=>`<p>${p}</p>`).join("")}<button class="btn" onclick="finish('${l.id}')">${S.done[l.id]?"Már kész ✓ – vissza":"Kész, megértettem ✓"}</button><button class="btn alt" onclick="open=null;r()">Vissza</button></div>`;return}
+  a.innerHTML=chCard()+["Alapok","Közép","Haladó"].map(g=>`<h3 style="margin:12px 2px 6px">${g}</h3>`+LES.filter(l=>l.g===g).map(l=>`<div class="card les" onclick="openL('${l.id}')"><div class="e">${l.e}</div><div class="m"><b>${l.t}</b><span>${S.done[l.id]?'<span class="done">✓ Kész</span>':"Koppints a megnyitáshoz"}</span></div></div>`).join("")).join("");
+ }else if(tab==="quiz"){
+  if(qdone){a.innerHTML=`<div class="card"><h3>Eredményed: ${qs} / ${QZ.length}</h3><p>${qs>=7?"Kiváló! Már szinte edző vagy. 🏆":qs>=4?"Jó alap, nézd át a leckéket a hibás témákhoz.":"Nézd át újra a leckéket, utána próbáld újra."}</p><p>Legjobb eredményed: ${S.best} / ${QZ.length}</p><button class="btn" onclick="resetQ()">Újra</button></div>`;return}
+  const q=QZ[qi];
+  a.innerHTML=`<div class="card"><span class="chip">${qi+1} / ${QZ.length}</span><h3>${q.q}</h3>${q.o.map((o,i)=>`<button class="opt ${picked===null?"":i===q.a?"ok":i===picked?"no":""}" onclick="pick(${i})">${o}</button>`).join("")}${picked!==null?`<p><b>${picked===q.a?"Helyes! ✅":"Nem egészen. ❌"}</b> ${q.x}</p><button class="btn" onclick="nextQ()">${qi<QZ.length-1?"Következő":"Eredmény"}</button>`:""}</div>`;
+ }else if(tab==="hero"){
+  a.innerHTML=`<p class="tag">Koppints egy hősre a tippekért.</p>`+HER.map((h,i)=>`<div class="card"><div class="les" onclick="hopen=hopen===${i}?null:${i};r()"><div class="e">${h.e}</div><div class="m"><b>${h.n}</b><span>${h.r} · ${h.l}</span></div><span>${hopen===i?"▲":"▼"}</span></div>${hopen===i?`<ul>${h.t.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`).join("")+`<p class="note">A hősök ereje és képességei frissítésenként változnak, ezért a pontos adatokat mindig a játékon belüli leírásban ellenőrizd.</p>`;
+ }else if(tab==="prog"){
+  const n=Object.keys(S.done).length,p=Math.round(n/LES.length*100);
+  a.innerHTML=`<div class="stats"><div><b>${n}/${LES.length}</b><small>lecke kész</small></div><div><b>${S.best}/${QZ.length}</b><small>kvíz rekord</small></div><div><b>${streak()}🔥</b><small>napos sorozat</small></div></div>
+  <div class="card"><h3>Tanulási haladás</h3><div class="bar"><i style="width:${p}%"></i></div><small>${p}% kész</small></div>
+  ${badges()}<div class="card"><h3>Személyes fejlődési terv</h3><p>Válaszd ki a jelenlegi rangodat:</p><select onchange="setPlan(this.value)">${Object.keys(PLAN).map(k=>`<option ${S.plan===k?"selected":""}>${k}</option>`).join("")}</select><ul>${PLAN[S.plan].map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+ }else{
+  a.innerHTML=`<div class="card"><h3>🎓 ${BRAND.coach}</h3><p>Személyes edzés és csomagok: válaszd ki, mi illik hozzád.</p></div>`+PKG.map(k=>`<div class="card"><h3>${k.n}</h3><div class="price">${k.p}</div><ul>${k.l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")+
+  (BRAND.contact?`<a class="btn" href="${BRAND.contact}" target="_blank" rel="noopener">✈️ Írj Telegramon: @odette_tutorial</a>`:`<div class="card"><p>Hamarosan: jelentkezési elérhetőség.</p></div>`)+
+  `<p class="note">Ez egy független oktatási alkalmazás. Nem áll kapcsolatban a Mobile Legends: Bang Bang készítőivel, és nem hivatalos termék.</p>`;
+ }
+}
+r();
+</script>
+</body>
+</html>
