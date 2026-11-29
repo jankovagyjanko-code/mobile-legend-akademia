@@ -87,6 +87,28 @@ main{max-width:1050px;margin:auto;padding:16px 14px 105px}
 .menu-panel .menu-close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:auto;padding:8px 12px;color:var(--gold)}
 .menu-title{position:absolute;top:calc(20px + env(safe-area-inset-top));left:16px;margin:0;font-family:Georgia,serif;color:var(--gold2);letter-spacing:1px;font-size:16px}
 
+.bd-row{display:flex;flex-direction:column;gap:8px;background:linear-gradient(145deg,#14264a,#0c1630);border:1px solid #3b5384;border-radius:14px;padding:10px 12px;margin-top:10px}
+.bd-label{align-self:flex-start;background:#2a4f93;color:#fff;font-size:11px;font-weight:800;letter-spacing:1px;padding:4px 10px;border-radius:8px}
+.bd-icons{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.bd-slot{width:54px;text-align:center}
+.bd-slot small{display:block;font-size:9px;line-height:1.15;color:var(--muted);margin-top:4px}
+.bd-ic{width:46px;height:46px;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:22px;background:radial-gradient(circle at 35% 30%,#3b5fa8,#101c3a 70%);border:2px solid #c9a24a;box-shadow:0 0 10px #e6b94944}
+.bd-ic.big{width:52px;height:52px}
+.bd-note{flex:1;min-width:140px;margin:0;align-self:center}
+.bd-ic svg{width:26px;height:26px;stroke:#ffe9a6;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bd-ic.big svg{width:30px;height:30px}
+.bd-ic.sm{width:34px;height:34px;font-size:14px;color:#ffe9a6;font-weight:800}
+.bd-slot{width:64px!important}
+.bd-fn{margin:10px 0 0;padding-left:18px;color:#c9d7f0;font-size:12px;line-height:1.6}
+.r-AP,.r-AM{border-color:#9b6bff!important}.r-MK{border-color:#f4c85e!important}.r-MG{border-color:#4aa3ff!important}.r-FT{border-color:#ff5d6c!important}.r-TK{border-color:#c98a4b!important}.r-SP{border-color:#42d99a!important}
+.rank{display:flex;gap:12px;align-items:center;margin-bottom:12px}.rank-ic{font-size:34px}.rank b{color:var(--gold2)}.rank small{display:block;color:var(--muted);margin-top:5px}
+.ladder p{margin:4px 0;font-size:13px}.locked{border-color:#6b5528}.blur{filter:blur(4px);user-select:none}
+.price{font-size:34px;color:var(--gold);font-weight:800;margin:6px 0}.prem-list{padding-left:20px;line-height:1.8;color:#d1dced}
+.code-row{display:flex;gap:8px;margin-top:14px}.code-row input{min-width:0;flex:1;background:#0b1428;border:1px solid #53698e;border-radius:12px;padding:12px;color:#fff;outline:none;text-transform:uppercase}
+a.btn{display:inline-block;text-decoration:none;text-align:center}
+.share-row{display:flex;flex-wrap:wrap;gap:8px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#14213d;border:1px solid #927333;color:var(--gold2);padding:10px 16px;border-radius:12px;z-index:60;opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 @media(min-width:650px){main{padding:22px 22px 110px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:42px 38px}.hero-art{height:130px}}
 @media(max-width:360px){.brand h1{font-size:17px}.grid{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr 1fr}.hero-info{padding:9px}}
 </style>
@@ -106,9 +128,14 @@ main{max-width:1050px;margin:auto;padding:16px 14px 105px}
   <button onclick="show('lessons')">▤ Leckék</button>
   <button onclick="show('quiz')">✦ Kvíz</button>
   <button onclick="show('progress')">♜ Haladás</button>
-  <a href="https://t.me/odette_tutorial" target="_blank" rel="noopener">✈ Telegram kapcsolat</a>
+  <button onclick="show('strategy')">🧠 Stratégia</button>
+  <button onclick="show('premium')">👑 Prémium</button>
+  <button onclick="shareApp()">🔗 App megosztása</button>
+  <button onclick="tgShare()">✈ Megosztás Telegramon</button>
+  <a href="https://t.me/odette_tutorial" target="_blank" rel="noopener">💬 Kapcsolat Telegramon</a>
 </aside>
 
+<div class="toast" id="toast"></div>
 <main id="app"></main>
 <nav class="nav">
 <button onclick="show('home')" id="nav-home"><span>⌂</span>Főoldal</button>
@@ -127,28 +154,121 @@ const lessons=[
 {title:"6. Csapatharcok",text:"Ne ugorj be elsőként, ha nem tank vagy kezdeményező hős vagy. Figyeld az ellenfél képességeit, és várd ki a megfelelő pillanatot.",task:"Csapatharcban próbáld a legveszélyesebb ellenfelet támadni, de ne áldozd fel magad ok nélkül."},
 {title:"7. Rank és mentális fejlődés",text:"Ne tilt után játssz. Ha több vereséged van egymás után, tarts szünetet. A fejlődéshez elemezd a hibáidat, ne csak a csapattársakat hibáztasd.",task:"Egy vereség után írj le egy hibát, amin a következő meccsen javítani fogsz."}
 ];
-const quiz=[
+const QZ0=[
 {q:"Mi a legfontosabb cél a Mobile Legendsben?",a:["A legtöbb kill","Az ellenfél bázisának elpusztítása","Folyamatos harc"],c:1},
 {q:"Mit csinálj, ha eltűnik az ellenfél a minimapról?",a:["Menj előre gondolkodás nélkül","Figyelmeztess és játssz óvatosabban","Kezdj egyedül Lordot"],c:1},
 {q:"Miért fontos a farm?",a:["Gyorsabb arany és tárgyak","Csak a statisztika miatt","Nem fontos"],c:0},
 {q:"Mikor érdemes objektívet támadni?",a:["Mindig egyedül","Ha megfelelő a helyzet és a csapat támogat","Amikor minden ellenfél életben van és a közelben"],c:1},
 {q:"Mit tegyél több vereség után?",a:["Dühből folytasd","Tarts szünetet és elemezd a hibákat","Hagyd figyelmen kívül a játékot"],c:1}
 ];
-// Az itt szereplő hősprofilok oktatási minták. A pontos tárgybuildet és emblémát
-// frissítsd a játék aktuális verziójához és az ellenfél összeállításához.
-const heroes=[
-{name:"Lancelot",role:"Assassin",lane:"Jungle",emoji:"🤺",style:"Mobilis, gyors belépés és kivonulás.",spell:"Retribution (Jungle szerepben).",emblem:"Assassin – mozgékonyságra és sebzésre hangolva.",build:["Jungle cipő","Sebzés tárgy","Átütés","Kritikus / burst","Helyzetfüggő védelem","Késői játék tárgy"],combo:"Jelöld ki a célpontot → használd a mobilitási képességet a megfelelő irányban → sebzéskombó → Ultimate → vonulj ki, ha elfogyott az előny.",tip:"Ne használd el minden mozgási lehetőségedet a belépéshez; hagyj menekülési útvonalat."},
-{name:"Fanny",role:"Assassin",lane:"Jungle",emoji:"🪽",style:"Nagy gyakorlást igénylő, falak között mozgó hős.",spell:"Retribution (Jungle szerepben).",emblem:"Assassin – a gyors kiiktatást támogató összeállítás.",build:["Jungle cipő","Energia / sebzés szinergia","Átütés","Burst sebzés","Helyzetfüggő védelem","Késői játék tárgy"],combo:"Falhoz igazított kábelmozgás → célpont megközelítése → képességek és alaptámadás → biztonságos visszavonulás.",tip:"Gyakorold először gyakorló módban a mozgást és az energia kezelését."},
-{name:"Ling",role:"Assassin",lane:"Jungle",emoji:"🗡️",style:"Falakon közlekedő, gyors célpontválasztás.",spell:"Retribution (Jungle szerepben).",emblem:"Assassin – mobilitás és burst sebzés.",build:["Jungle cipő","Kritikus sebzés","Fizikai támadás","Átütés","Helyzetfüggő védelem","Késői játék tárgy"],combo:"Falról közelítés → képesség a célpontra → Ultimate a megfelelő pillanatban → jelölések / kardok kihasználása → kivonulás.",tip:"Figyeld az energiádat és ne kezdeményezz, ha a csapatod nem tud követni."},
-{name:"Hayabusa",role:"Assassin",lane:"Jungle",emoji:"🥷",style:"Egy célpont gyors levadászása és biztonságos kivonulás.",spell:"Retribution (Jungle szerepben).",emblem:"Assassin – burst és mozgékonyság.",build:["Jungle cipő","Fizikai sebzés","Átütés","Cooldown / sebzés","Helyzetfüggő védelem","Késői játék tárgy"],combo:"Árnyékok elhelyezése → képességek a célpont megjelölésére → Ultimate elszigetelt ellenfélen → visszatérés az árnyékhoz.",tip:"Az Ultimate hatékonysága csökkenhet, ha több ellenfél áll közel egymáshoz."},
-{name:"Franco",role:"Tank",lane:"Roam",emoji:"🛡️",style:"Pickoff, tömegirányítás és csapatvédelem.",spell:"Flicker vagy a csapatösszeállításhoz illő Roam spell.",emblem:"Tank – túlélésre és csapatsegítésre hangolva.",build:["Roam csizma","Fizikai / mágikus védelem","Csapatot segítő tárgy","Helyzetfüggő védelem","Életerő / ellenállás","Ellenfélhez igazított tárgy"],combo:"Horoggal elkapás → Ultimate a fontos célponton → csapattársak sebzésének biztosítása → védekező pozíció.",tip:"Ne csak horgot keress: védd a saját sebző hőseidet, és figyeld a térképet."},
-{name:"Miya",role:"Marksman",lane:"Gold",emoji:"🏹",style:"Tárgyakra építő, folyamatos alaptámadásos sebzés.",spell:"Flicker vagy Purify, az ellenfél tömegirányításától függően.",emblem:"Marksman – támadási sebesség és sebzés.",build:["Támadási sebesség","Kritikus sebzés","Fizikai sebzés","Életerőlopás / fenntarthatóság","Páncéltörés","Helyzetfüggő védelem"],combo:"Pozíció felvétele → alaptámadások → első képesség a sebzés fokozására → Ultimate menekülésre vagy újrapozicionálásra.",tip:"Maradj a csapatod mögött; a túlélésed a sebzésed fenntartásának feltétele."}
+const QZ=[
+{id:"alap",t:"Alapok kvíz",d:"a játék alapjai",qs:QZ0},
+{id:"strat",t:"Stratégia kvíz",d:"haladó stratégia",qs:[
+{q:"Mit érdemes tenni egy torony elpusztítása után?",a:["Hazamenni és kivárni","Azonnal rotálni a következő célpontra a csapattal","Egyedül elkezdeni a Lordot"],c:1},
+{q:"Mit jelent a rotáció?",a:["A hősöd cseréje","Mozgás a lane-ből oda, ahol a következő fontos harc lesz","A szerepkörök felcserélése"],c:1},
+{q:"Melyik a legjobb célpont csapatharcban?",a:["Mindig a tank","A sebezhető, nagy sebzést okozó ellenfél","Aki a legközelebb van"],c:1},
+{q:"Mikor érdemes kezdeményezni egy objektívnél?",a:["Amikor az ellenfél mentő képességei készen állnak","Amikor az ellenfél elhasználta a fontos képességeit","Soha"],c:1},
+{q:"Mire figyelj a draftnál?",a:["Csak a kedvenc hősödre","Legyen tank, sebző és kontroll a csapatban","Csak mágikus hősökre"],c:1}]},
+{id:"pro",t:"Profi kvíz",d:"profi szint",prem:1,qs:[
+{q:"Sok gyógyítás van az ellenfélnél. Mit építesz?",a:["Semmit nem változtatsz","Gyógyítás-gyengítő tárgyat (pl. Sea Halberd, Necklace of Durance)","Csak még több sebzőt"],c:1},
+{q:"Mit csinálj a lane-nel objektív előtt?",a:["Elhagyod","Betolod, hogy az ellenfél minionjai a tornyodnál legyenek","Üresen hagyod"],c:1},
+{q:"Mi a veszélye, ha ritkán nézed a minimapot?",a:["Semmi","Az ellenfél gankja meglephet","Gyorsabban farmolsz"],c:1},
+{q:"Mikor érdemes visszavonulni egy gank után?",a:["Soha","Ha elfogyott az előny és az ellenfél mentő képessége készen áll","Amikor a torony közelében vagy"],c:1},
+{q:"Hogyan fejlődhetsz gyorsabban rankban?",a:["Minden meccsen új hős","2–3 hőst játszol mesteri szinten","Mindig random pick"],c:1}]}
 ];
+let quiz=QZ0,curQ=null,qd=[],premUntil=0;
+const RANKS=[[0,"Harcos","🥉"],[30,"Elit","🥈"],[70,"Mester","🥇"],[120,"Nagymester","💠"],[180,"Epikus","🔮"],[230,"Legenda","👑"],[280,"Mitikus","🔥"]];
+const STRAT=[
+["🌅 Korai játék","Az első percekben a farm és a szint fontosabb a kockázatos harcnál. Jungle-ban tisztítsd a saját buffokat és szörnyeket, a lane-ben ne hagyd ki a minionokat. Az első ultimate (4. szint) után érdemes ganket vagy kisebb harcot kezdeményezni."],
+["🐢 Objektívek","Objektív előtt told be a lane-t, nézd a minimapot, és ellenőrizd, hol vannak az ellenfelek. A Teknőst (Turtle) a meccs elején, a Lordot később érdemes megcélozni; a pontos időzítés frissítésenként változhat. Torony után azonnal rotálj a következő célpontra."],
+["🔄 Rotáció","A hősöd ott ér a legtöbbet, ahol a csapatharc lesz. Ha lenyomtad a lane-ed, segíts a mid-nek vagy a jungle-nek. Ne hagyd el a lane-t, ha a minionok a tornyodat támadnák."],
+["⚔ Csapatharc","Mindig a legfontosabb célpontot keresd (sebző, nem tank). Kezdeményező ne ugorjon be, ha a sebzők még nem tudnak követni. Figyeld az ellenfél képességeinek újratöltését: ha elhasználták a mentőket, támadj."],
+["📋 Draft","Egy jó csapatban van tank, sebző és kontroll. Ne válassz csak sebzőket. Reagálj az ellenfélre: sok gyógyítás ellen gyengítő tárgy, sok fizikai sebzés ellen védekező tárgy."],
+["🏁 Késői játék","Késői játékban egy halál sok időt jelent. Ne menj egyedül sötét bokrokba, és mindig nézz látásra. Lord vagy torony után is csoportosan nyomulj, ne szóródj szét."]];
+const PRO=[
+["Lane-kezelés objektív előtt","Objektív előtt kb. fél perccel told be a lane-t, hogy az ellenfél minionjai a tornyodnál legyenek. Így a sávod védett, te pedig szabadon mozoghatsz a csapattal."],
+["Jungle útvonal és gank-időzítés","Ha az ellenfél jungle-se az egyik oldalon farmol, a másik oldalon biztonságosabban gankolhatsz. Gank előtt nézd meg, hogy a lane-ben a minionok közel vannak-e, és az ellenfél mentő képessége nincs-e kész."],
+["Tárgyak alkalmazkodása","Ne építsd végig ugyanazt. Sok gyógyítás ellen gyengítő tárgy, sok mágikus sebzés ellen Athena's Shield, sok fizikai sebzés ellen Antique Cuirass vagy Dominance Ice. Az utolsó 1–2 tárgy mindig az ellenfélhez igazodjon."],
+["Információ és látás","A minimapra nézz rá néhány másodpercenként. Ha eltűnik egy ellenfél a lane-ről, tarts távolságot a bokroktól, és jelezz a csapatnak."],
+["Elemző rutin","Meccs után három kérdés: miért haltam meg, melyik objektívet hagytam ki, mit csinálnék másképp? Egy meccsen egy hibát javíts. Veszteségsorozat után tarts szünetet."],
+["Hős-tár stratégia","Ranked előtt koncentrálj 2–3 hősre, amit mesterien játszol, és legyen egy-egy tartalék minden szerepkörre. A bizonytalan pickek lerontják a mérkőzést."]];
+const PH=["73ea50219da1e428e5bb150e5e735d48309ce138b6d6ffb776c4b950ac5c6559","44d79050028ac07386c16c6685a33ab8b21d383d1ef2bd4e4ceb76d5eabfbc9d","e560cb229ce692566243311768059e48d204d60a459fc0c9c3bcb0fa58d61821","867feef6585560e35490aa05c26d9f2c515339ccf7fbab5d7daa1c455c8a051c","0d0cdd0018d54cc9ddbc62e6c3eb91ef9b202ad0c7133cf3e154e8ca30968eac","2d91ce3aad92ae9009300bbb5efa052b3fd61cb1201f344f59b1841d75256e47","259453c1a886582015dee3760e7d21ed6fc7ad78207679d23e58cae6c9d828f9","a89fc90d1f1b3ea63fa04cd710bc7fa7d40e75eda512e7b4f377db6674bfce27","f09d279802574ca24d6d387e152dc04d8ddfc048ab0f3e93f35e3d3cabb9255a","bc88a6871cb62b34ca855d63331566f57edb7b9700ef379d5bbda8cb9dca5481","89d8282ebfa1c68d7ba54163207c74048a50b5b58ccb8c405ef424a12a73584c","de36f862c9016ff52500c3fff68649e10e8da351fa30c5003f27f855febda720","a0e43a57943acaa72d4e7d2411008f8d1f2cc0dd48753c86491e1e88d3270bd4","a9047eabc320459acc94a8de00a40212059613994f3089fd0977dc22fcc353ad","4474cb7019d907ed17bf2eb972da06db78f75728be12fb899d25b4e45544ea6e"];
+function isPrem(){return Date.now()<premUntil}
+function rankInfo(){let k=0;RANKS.forEach((r,i)=>{if(points>=r[0])k=i});const c=RANKS[k],n=RANKS[k+1];return{c,n,pct:n?Math.round((points-c[0])/(n[0]-c[0])*100):100}}
+function rankName(){const r=rankInfo();return "Rangod: "+r.c[2]+" "+r.c[1]}
+function rankCard(full){const r=rankInfo();return `<div class="rank"><span class="rank-ic">${r.c[2]}</span><div style="flex:1"><b>Akadémia rang: ${r.c[1]}</b><div class="progress"><div style="width:${r.pct}%"></div></div><small>${r.n?(r.n[0]-points)+" pont a következő rangig: "+r.n[1]:"Elérted a legmagasabb rangot! 🔥"}</small></div></div>`+(full?`<div class="ladder">${RANKS.map(x=>`<p>${points>=x[0]?"✅":"◻"} ${x[2]} ${x[1]} – ${x[0]} pont</p>`).join("")}</div>`:"")}
+function startQuiz(i){if(QZ[i].prem&&!isPrem()){show("premium");return}curQ=i;quiz=QZ[i].qs;qi=0;score=0;answered=false;render()}
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function unlock(){try{const v=document.getElementById("pcode").value.trim().toUpperCase(),m=/^LA-(\d{2})(\d{2})-[A-Z0-9]{8}$/.exec(v);if(!m||!PH.includes(await sha(v)))return toast("Hibás kód");const end=new Date(2000+ +m[1],+m[2],0,23,59,59).getTime();if(end<Date.now())return toast("A kód lejárt");premUntil=end;try{localStorage.setItem("la_prem",String(end))}catch(e){}toast("Prémium aktiválva ✓");render()}catch(e){toast("Hiba, próbáld újra")}}
+// Hősadatbázis: archetípus + sáv szerint csoportosítva. A buildek kiindulópontok.
+const ICON={boots:'<path d="M7 4v8l-3 3v3h13l3-3v-2l-6-2V4z"/>',sword:'<path d="M5 19L19 5M14 5h5v5M7 14l3 3"/>',axe:'<path d="M6 20L16 6M12 4c4-1 7 2 7 5-3 0-6-1-7-5z"/>',bow:'<path d="M6 4c8 2 8 14 0 16M6 12h13M16 9l3 3-3 3"/>',wand:'<path d="M5 19L14 10M15 3l1.2 2.8L19 7l-2.8 1.2L15 11l-1.2-2.8L11 7l2.8-1.2z"/>',wing:'<path d="M4 18c0-8 6-13 16-13-1 7-6 12-16 13zM8 14c3-1 6-3 8-6"/>',crystal:'<path d="M12 3l6 6-6 12L6 9zM6 9h12"/>',shield:'<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/>',armor:'<path d="M7 4L3 8l3 3v9h12v-9l3-3-4-4-3 2h-4z"/>',bolt:'<path d="M13 3L6 13h5l-1 8 8-11h-5z"/>',hour:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9"/>',ring:'<circle cx="12" cy="12" r="6"/><path d="M12 6V3M12 21v-3"/>',heart:'<path d="M12 21s-8-5-8-11a4 4 0 018-1 4 4 0 018 1c0 6-8 11-8 11z"/>',star:'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',cross:'<path d="M12 4v16M4 12h16"/>',skull:'<circle cx="12" cy="11" r="7"/><path d="M9 11h.01M15 11h.01M9 20v-3M15 20v-3"/>'};
+function ic(k){return '<svg viewBox="0 0 24 24">'+ICON[k]+'</svg>'}
+// [magyar név, ikon, rövid leírás] – az angol név a játékbeli név
+const ITEM={
+"Warrior Boots":["Harcos csizma","boots","Fizikai védelem és mozgás"],
+"Tough Boots":["Kemény csizma","boots","Varázsvédelem, kevesebb tömegirányítás"],
+"Arcane Boots":["Misztikus csizma","boots","Mágiaáttörés és mozgás"],
+"Magic Shoes":["Varázscipő","boots","Gyorsabb képesség-újratöltés"],
+"Swift Boots":["Gyors csizma","boots","Támadási sebesség és mozgás"],
+"Hunter Strike":["Vadászcsapás","sword","Páncélátütés és gyorsabb újratöltés"],
+"Blade of Despair":["Kétségbeesés pengéje","sword","Nagy fizikai sebzés"],
+"Endless Battle":["Végtelen csata","sword","Sebzés, életerőlopás, extra sebzés"],
+"Malefic Roar":["Gonosz bömbölés","sword","Páncélátütés páncélos ellenfelek ellen"],
+"Immortality":["Halhatatlanság","heart","Egyszeri feltámadás a halál után"],
+"Calamity Reaper":["Végzet kaszása","wand","Mágikus erő és mozgékonyság"],
+"Lightning Truncheon":["Villámbunkó","wand","Mágikus erő és villámsebzés"],
+"Divine Glaive":["Isteni kard","wand","Mágikus áttörés védekező ellenfelek ellen"],
+"Blood Wings":["Vérszárnyak","wing","Mágikus erő, életerő és pajzs"],
+"Holy Crystal":["Szent kristály","crystal","Nagy mágikus erő"],
+"Scarlet Phantom":["Skarlát fantom","bow","Támadási sebesség és kritikus esély"],
+"Berserker's Fury":["Vérbeli dühöngő","axe","Kritikus sebzés"],
+"Wind of Nature":["Természet szele","wing","Fizikai támadás és ideiglenes védelem"],
+"Clock of Destiny":["Sors órája","hour","Mágikus erő, mana, tartós erősödés"],
+"Bloodlust Axe":["Vérszomj bárdja","axe","Fizikai támadás és életerőlopás"],
+"Brute Force Breastplate":["Nyers erő mellvért","armor","Védelem és támadás-növelés"],
+"Oracle":["Orákulum","crystal","Erősíti a gyógyítást és a pajzsokat"],
+"Dominance Ice":["Jégdominancia","shield","Védelem, lassítja az ellenfél támadását"],
+"Antique Cuirass":["Antik páncél","armor","Fizikai védelem, gyengíti az ellenfelek támadását"],
+"Athena's Shield":["Athéné pajzsa","shield","Mágiavédelem és pajzs"],
+"Enchanted Talisman":["Bűvös amulett","ring","Mana és gyorsabb újratöltés"],
+"Fleeting Time":["Múló idő","hour","Gyorsabb újratöltés, mágikus erő"],
+"Ice Queen Wand":["Jégkirálynő pálcája","wand","Lassító hatás és mágikus erő"]
+};
+const NOTE="A talentek (képességfák) a frissítésekkel változnak: a pontos nevet és sorrendet a játékban, az Emblémák menüben ellenőrizd.";
+const ROLE={
+AP:{r:"Orgyilkos",e:"🗡️",i:"skull",em:"Orgyilkos embléma",tal:["Mozgékonyság","Áttörés","Gyilkos széria"],dmg:"Fizikai",sp:"Retribution (dzsungel-spell) vagy Flicker (teleport).",b:["Warrior Boots","Hunter Strike","Blade of Despair","Endless Battle","Malefic Roar","Immortality"],st:"Mobilis, gyors belépés és kivonulás; a sebzés elszigetelt célpontokra a legerősebb.",str:"Gyors burst, mozgékonyság, jól vadássza az elszigetelt ellenfeleket.",wk:"Törékeny; tömegirányítás és összehangolt csapat ellen kockázatos.",ph:"Korai és középső játékban erős; a késői harcokban az időzítés dönt.",cb:"Célpont kijelölése → belépő képesség → sebzéskombó → Ultimate → kivonulás, ha elfogyott az előny.",tp:"Ne használd el az összes mozgási képességedet a belépéshez; hagyj menekülési útvonalat."},
+AM:{r:"Orgyilkos",e:"🌙",i:"skull",em:"Orgyilkos / Mágus embléma",tal:["Mozgékonyság","Mágiaáttörés","Gyilkos széria"],dmg:"Mágikus",sp:"Retribution (dzsungel-spell) vagy Flicker (teleport).",b:["Arcane Boots","Calamity Reaper","Lightning Truncheon","Divine Glaive","Blood Wings","Holy Crystal"],st:"Mágikus sebzésű orgyilkos: gyors burst, jó mozgékonyság.",str:"Nagy mágikus burst és gyors mozgás.",wk:"Kevés védelem; a belépés után sebezhető.",ph:"Korai és középső játékban a legveszélyesebb.",cb:"Közelítés mozgási képességgel → burst kombó → Ultimate → biztonságos kilépés.",tp:"A burst után ne maradj a harcban: a kivonulás is a kombó része."},
+MK:{r:"Mesterlövész",e:"🏹",i:"bow",em:"Mesterlövész embléma",tal:["Támadóerő","Aranygyűjtés","Töltött lövés"],dmg:"Fizikai",sp:"Flicker (teleport) vagy Sprint (sebesség), az ellenfél tömegirányításától függően.",b:["Swift Boots","Scarlet Phantom","Berserker's Fury","Blade of Despair","Wind of Nature","Malefic Roar"],st:"Tárgyakra építő, folyamatos alaptámadásos sebzés, a harcok végén erős.",str:"Folyamatos nagy sebzés, toronyromboló képesség.",wk:"Védtelen a kezdeményezők és orgyilkosok ellen.",ph:"Késői játékban a legerősebb.",cb:"Pozíció felvétele → alaptámadások → képességek a sebzés fokozására → Ultimate menekülésre vagy újrapozicionálásra.",tp:"Maradj a csapatod mögött; a túlélésed a sebzésed fenntartásának feltétele."},
+MG:{r:"Mágus",e:"🔮",i:"wand",em:"Mágus embléma",tal:["Varázserő","Aranygyűjtés","Sebzésfokozás"],dmg:"Mágikus",sp:"Flicker (teleport) vagy Flameshot (távolsági lövés).",b:["Arcane Boots","Clock of Destiny","Lightning Truncheon","Holy Crystal","Divine Glaive","Blood Wings"],st:"Távolsági mágikus sebzés és tömegirányítás; a pozíció a legfontosabb.",str:"Nagy területi sebzés és kontroll távolról.",wk:"Törékeny, kevés menekülési lehetőség.",ph:"Középső játéktól erős.",cb:"Tömegirányító képesség → fő sebző képességek → Ultimate a csapatharc közepén.",tp:"Várd meg, míg az ellenfél elhasználja a kezdeményező képességeit, és csak utána lépj be."},
+FT:{r:"Harcos",e:"⚔️",i:"sword",em:"Harcos embléma",tal:["Támadás","Életerőlopás","Kitartás"],dmg:"Fizikai (vegyes)",sp:"Flicker (teleport), Vengeance (sebzés-visszatükrözés) vagy Execute (kivégzés).",b:["Warrior Boots","Bloodlust Axe","Blade of Despair","Endless Battle","Brute Force Breastplate","Immortality"],st:"Kiegyensúlyozott sebzés és tartósság; side lane-en és csapatharcban is erős.",str:"Jó párharc, kitartás, rugalmas szerep.",wk:"Sem tanknak, sem sebzőnek nem a legjobb; a kontroll ellen sebezhető.",ph:"Az egész meccsen kiegyensúlyozott.",cb:"Belépés mozgási képességgel → sebzés és kontroll → Ultimate a fontos célponton.",tp:"Kerüld az 1v3 harcot; a lane nyomása és a csapatharcra időzített belépés többet ér."},
+TK:{r:"Tank",e:"🛡️",i:"shield",em:"Tank embléma",tal:["Védelem","Tartósság","Lökéshullám"],dmg:"Alacsony (védő / kontroll)",sp:"Flicker (teleport), Vengeance (sebzés-visszatükrözés) vagy Purify (tisztítás).",b:["Tough Boots","Oracle","Dominance Ice","Antique Cuirass","Athena's Shield","Immortality"],st:"Kezdeményező és védő: tömegirányítás, látás és csapatvédelem.",str:"Nagy tartósság, kezdeményezés és védelem a csapatnak.",wk:"Alacsony sebzés; a sok százalékos sebzés ellen sebezhető.",ph:"Korai kezdeményezésben és késői csapatharcokban fontos.",cb:"Kezdeményezés vagy elkapás → tömegirányítás a fontos célponton → a csapat sebzőinek védelme.",tp:"Ne csak kezdeményezz: védd a sebző hőseidet, és figyeld a térképet."},
+SP:{r:"Támogató",e:"✨",i:"cross",em:"Támogató embléma",tal:["Mozgás","Kontroll","Csapatsegítés"],dmg:"Alacsony (támogató)",sp:"Flicker (teleport) vagy Purify (tisztítás).",b:["Magic Shoes","Enchanted Talisman","Fleeting Time","Ice Queen Wand","Dominance Ice","Immortality"],st:"Gyógyítás, pajzs és támogatás; a csapat életben tartása a feladat.",str:"Gyógyítás, pajzsok, kontroll és látás.",wk:"Alacsony sebzés, törékeny.",ph:"A meccs egészén fontos.",cb:"Pozícionálás a csapat mögött → támogató képességek időzítése → Ultimate a döntő pillanatban.",tp:"A legértékesebb csapattársat védd, és ne pazarold el a mentő képességeket."}
+};
+const LANE={J:"Dzsungel",X:"EXP sáv",G:"Arany sáv",D:"Közép",R:"Roam"};
+const DB={
+"AP:J":"Lancelot,Fanny,Ling,Hayabusa,Natalia,Helcurt,Saber,Benedetta",
+"AM:J":"Karina,Gusion,Selena,Joy",
+"FT:X":"Alucard,Zilong,Chou,Paquito,Aldous,Ruby,Yu Zhong,Thamuz,Sun,Martis,Terizla,Masha,Freya,Silvanna,Cici,Guinevere,Leomord,Alpha,Badang,Argus,Dyrroth,Khaleed,X.Borg,Jawhead,Barats,Lapu-Lapu,Minsitthar,Phoveus,Julian,Balmond,Bane,Yin,Arlott,Roger",
+"MK:G":"Wanwan,Beatrix,Brody,Bruno,Claude,Clint,Granger,Hanabi,Irithel,Karrie,Layla,Lesley,Miya,Moskov,Popol and Kupa,Natan,Ixia,Melissa,Yi Sun-shin,Kimmy",
+"MG:D":"Cecilion,Chang'e,Eudora,Harley,Harith,Kagura,Lunox,Luo Yi,Lylia,Odette,Pharsa,Vale,Valentina,Vexana,Xavier,Yve,Zhask,Zhuxin,Aurora,Alice,Gord,Faramis,Kadita,Valir,Novaria,Nana,Zetian",
+"TK:R":"Franco,Tigreal,Akai,Atlas,Baxia,Belerick,Edith,Gatotkaca,Gloo,Grock,Hilda,Hylos,Johnson,Khufra,Lolita,Minotaur,Uranus,Fredrinn,Esmeralda,Chip",
+"SP:R":"Angela,Estes,Floryn,Rafaela,Mathilda,Diggie,Kaja,Carmilla"
+};
+const heroes=[];
+for(const k in DB){const [t,l]=k.split(":"),R=ROLE[t];DB[k].split(",").forEach(n=>heroes.push({name:n,t,R,role:R.r,lane:LANE[l],emoji:R.e,style:R.st,spell:l==="J"?"Retribution – dzsungelben kötelező, a szörnyek és az objektívek megszerzéséhez.":R.sp,build:R.b,combo:R.cb,tip:R.tp}))}
+heroes.sort((a,b)=>a.name.localeCompare(b.name));
+const POP=["Lancelot","Fanny","Gusion","Miya","Franco","Layla","Kagura","Chou"];
+const APP_URL="https://jankovagyjanko-code.github.io/mobile-legend-akademia/",TG="https://t.me/odette_tutorial";
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast("Link másolva ✓"),()=>toast(t))}else toast(t)}
+async function shareApp(){toggleMenu(false);const d={title:"Legend Akadémia",text:"Mobile Legends tanulóközpont: hősök, buildek, emblémák, leckék és kvíz.",url:APP_URL};if(navigator.share){try{await navigator.share(d);return}catch(e){if(e&&e.name==="AbortError")return}}copyText(APP_URL)}
+function tgShare(txt){toggleMenu(false);window.open("https://t.me/share/url?url="+encodeURIComponent(APP_URL)+"&text="+encodeURIComponent(txt||"Legend Akadémia – Mobile Legends tanulóközpont"),"_blank","noopener")}
+function shareHero(i){const h=heroes[i];tgShare(h.name+" ("+h.role+", "+h.lane+") – ajánlott build: "+h.build.join(" → "))}
 let completed=[];
 let points=0;
-try{completed=JSON.parse(localStorage.getItem("la_done")||"[]");points=Number(localStorage.getItem("la_points")||0)}catch(e){}
+try{completed=JSON.parse(localStorage.getItem("la_done")||"[]");points=Number(localStorage.getItem("la_points")||0);qd=JSON.parse(localStorage.getItem("la_q")||"[]");premUntil=Number(localStorage.getItem("la_prem")||0)}catch(e){}
 let page="home",qi=0,score=0,answered=false,heroFilter="Összes",selectedHero=0;
-function save(){try{localStorage.setItem("la_done",JSON.stringify(completed));localStorage.setItem("la_points",String(points));}catch(e){}}
+function save(){try{localStorage.setItem("la_done",JSON.stringify(completed));localStorage.setItem("la_points",String(points));localStorage.setItem("la_q",JSON.stringify(qd));}catch(e){}}
 function toggleMenu(o){
   const p=document.getElementById("menuPanel"),b=document.getElementById("menuBg");
   const open=typeof o==="boolean"?o:!p.classList.contains("open");
@@ -158,7 +278,7 @@ function toggleMenu(o){
   document.body.style.overflow=open?"hidden":"";
 }
 document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleMenu(false)});
-function show(p){toggleMenu(false);page=p;document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));let n=document.getElementById("nav-"+p);if(n)n.classList.add("active");render();window.scrollTo(0,0)}
+function show(p){toggleMenu(false);if(p==="quiz")curQ=null;page=p;document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));let n=document.getElementById("nav-"+p);if(n)n.classList.add("active");render();window.scrollTo(0,0)}
 function openHero(i){selectedHero=i;page="heroDetail";render();window.scrollTo(0,0)}
 function render(){
 const app=document.getElementById("app");
@@ -172,35 +292,58 @@ app.innerHTML=`<section class="hero"><span class="eyebrow">✦ MOBILE LEGENDS TA
 <button class="feature" onclick="show('heroes')"><span class="ico">⚡</span><span><b>Kombók & Taktikák</b><small>Gyakorlati játékmenet</small></span></button>
 </div>
 <div class="section-head"><div><h2>✧ Népszerű hősök</h2><p>Válassz hőst az útmutató megnyitásához</p></div><button class="btn ghost" onclick="show('heroes')">Mind →</button></div>
-<div class="hero-grid">${heroes.slice(0,4).map((h,i)=>heroCard(h,i)).join("")}</div>
+<div class="hero-grid">${heroes.map((h,i)=>({h,i})).filter(x=>POP.includes(x.h.name)).slice(0,4).map(x=>heroCard(x.h,x.i)).join("")}</div>
 <div class="section-head"><div><h2>Saját fejlődésed</h2><p>Lépésről lépésre a jobb játékért</p></div></div>
-<div class="card"><p>${completed.length}/${lessons.length} lecke teljesítve</p><div class="progress"><div style="width:${completed.length/lessons.length*100}%"></div></div><p>⭐ Akadémia pontok: <b class="gold-text">${points}</b></p><button class="btn secondary" onclick="show('progress')">Haladás megtekintése</button></div>`;
+<div class="card">${rankCard()}<p>${completed.length}/${lessons.length} lecke teljesítve</p><div class="progress"><div style="width:${completed.length/lessons.length*100}%"></div></div><p>⭐ Akadémia pontok: <b class="gold-text">${points}</b></p><button class="btn secondary" onclick="show('progress')">Haladás megtekintése</button></div>
+<div class="section-head"><div><h2>🧠 Stratégia és Prémium</h2><p>Tippek a rangod növeléséhez</p></div></div>
+<div class="card"><div class="share-row"><button class="btn secondary" onclick="show('strategy')">Stratégia</button><button class="btn" onclick="show('premium')">👑 Prémium – 1 990 Ft / hó</button></div></div>
+<div class="section-head"><div><h2>🔗 Oszd meg a barátaiddal</h2><p>Küldd tovább az appot, vagy írj nekem Telegramon</p></div></div>
+<div class="card"><div class="share-row"><button class="btn" onclick="shareApp()">Megosztás</button><button class="btn secondary" onclick="tgShare()">✈ Telegramon</button><a class="btn ghost" href="${TG}" target="_blank" rel="noopener">💬 Kapcsolat</a></div></div>`;
 }
 if(page==="heroes"){
-app.innerHTML=`<div class="section-head"><div><h2>⚔ Hősválasztó</h2><p>Válassz hőst a teljes útmutatóhoz</p></div></div>
+app.innerHTML=`<div class="section-head"><div><h2>⚔ Hősválasztó</h2><p>${heroes.length} hős · válassz a teljes útmutatóhoz</p></div></div>
 <div class="search-row"><input id="heroSearch" placeholder="Keresd a kedvenc hősödet..." oninput="filterHeroes()" aria-label="Hős keresése"></div>
-<div class="tabs">${["Összes","Assassin","Tank","Marksman","Fighter","Mage","Support"].map(x=>`<button class="${heroFilter===x?"active":""}" onclick="setFilter('${x}')">${x}</button>`).join("")}</div>
+<div class="tabs">${["Összes","Orgyilkos","Tank","Mesterlövész","Harcos","Mágus","Támogató"].map(x=>`<button class="${heroFilter===x?"active":""}" onclick="setFilter('${x}')">${x}</button>`).join("")}</div>
 <div id="heroResults" class="hero-grid">${heroList()}</div>
 <p class="footer-note">Az útmutatók kiindulópontok; a buildet mindig igazítsd az aktuális frissítéshez és az ellenfélhez.</p>`;
 }
 if(page==="heroDetail"){
-const h=heroes[selectedHero];
+const h=heroes[selectedHero],R=h.R;
+const sim=heroes.filter(x=>x.role===h.role&&x.lane===h.lane&&x.name!==h.name).slice(0,6).map(x=>x.name).join(", ")||"–";
 app.innerHTML=`<button class="btn ghost" onclick="show('heroes')">← Vissza a hősökhöz</button>
-<div class="card" style="margin-top:13px;text-align:center"><div style="font-size:64px">${h.emoji}</div><span class="tag">${h.role} · ${h.lane}</span><h2 style="color:var(--gold2);font-family:Georgia,serif">${h.name}</h2><p>${h.style}</p></div>
-<div class="card"><h3>⚔ Ajánlott Build</h3><p class="small">Kiinduló tárgysorrend – az ellenfél csapatához és a játék aktuális verziójához igazítsd.</p><div class="item-row">${h.build.map((x,i)=>`<div class="item"><span>${["👢","⚔️","💠","🗡️","🛡️","✨"][i]}</span><b>${i+1}. ${x}</b></div>`).join("")}</div></div>
-<div class="card"><div class="detail-block"><h4>🛡 Embléma</h4><p>${h.emblem}</p></div><div class="detail-block"><h4>✨ Battle Spell</h4><p>${h.spell}</p></div><div class="detail-block"><h4>🔥 Kombó</h4><p>${h.combo}</p></div><div class="detail-block"><h4>🎯 Játéktaktika</h4><p>${h.tip}</p></div></div>
-<div class="card"><h3>Fontos megjegyzés</h3><p class="small">Ez egy általános oktatási ajánlás, nem garantált meta-build. A pontos tárgynevek, sorrend, emblématalentek és spell-választás változhatnak frissítés, ellenfél és csapatszerep szerint.</p></div>`;
+<div class="card" style="margin-top:13px;text-align:center"><div class="bd-ic big r-${h.t}" style="margin-bottom:10px">${ic(R.i)}</div><br><span class="tag">${h.role} · ${h.lane}</span><h2 style="color:var(--gold2);font-family:Georgia,serif">${h.name}</h2><p>${h.style}</p></div>
+<div class="card bd"><h3>⚔ Felszerelés – ${h.name}</h3>
+<div class="bd-row"><div class="bd-label">FELSZERELÉS (BUILD)</div><div class="bd-icons">${h.build.map(k=>`<div class="bd-slot"><div class="bd-ic">${ic(ITEM[k][1])}</div><small><b>${ITEM[k][0]}</b><br>${k}</small></div>`).join("")}</div><ul class="bd-fn">${h.build.map(k=>`<li><b>${ITEM[k][0]}:</b> ${ITEM[k][2]}</li>`).join("")}</ul></div>
+<div class="bd-row"><div class="bd-label">EMBLÉMA</div><div class="bd-icons"><div class="bd-slot"><div class="bd-ic big r-${h.t}">${ic(R.i)}</div><small><b>${R.em}</b></small></div>${R.tal.map((t,i)=>`<div class="bd-slot"><div class="bd-ic sm">${i+1}</div><small>${t}</small></div>`).join("")}</div><p class="small">${NOTE}</p></div>
+<div class="bd-row"><div class="bd-label">BATTLE SPELL</div><div class="bd-icons"><div class="bd-slot"><div class="bd-ic">${ic("bolt")}</div></div><p class="small bd-note">${h.spell}</p></div></div>
+<p class="small">Kiinduló javaslat – az ellenfél csapatához és az aktuális frissítéshez igazítsd.</p></div>
+<div class="card"><h3>📋 Hős adatlap</h3>
+<div class="detail-block"><h4>💥 Sebzés típusa</h4><p>${R.dmg}</p></div>
+<div class="detail-block"><h4>✅ Erősségek</h4><p>${R.str}</p></div>
+<div class="detail-block"><h4>⚠️ Gyengeségek</h4><p>${R.wk}</p></div>
+<div class="detail-block"><h4>⏱ Korai / késői játék</h4><p>${R.ph}</p></div>
+<div class="detail-block"><h4>🔥 Kombó</h4><p>${h.combo}</p></div>
+<div class="detail-block"><h4>🎯 Játéktaktika</h4><p>${h.tip}</p></div>
+<div class="detail-block"><h4>👥 Hasonló hősök</h4><p>${sim}</p></div></div>
+<div class="card"><h3>Küldd el egy barátodnak</h3><div class="share-row"><button class="btn secondary" onclick="shareHero(${selectedHero})">✈ Build küldése Telegramon</button><a class="btn ghost" href="${TG}" target="_blank" rel="noopener">💬 Kérdezz Jánost</a></div></div>
+<div class="card"><h3>Fontos megjegyzés</h3><p class="small">Ez általános oktatási ajánlás szerepkör szerint, nem garantált meta-build. A tárgyak, emblémák és spellek frissítésenként változhatnak.</p></div>`;
 }
+if(page==="strategy"){const P=isPrem();app.innerHTML=`<div class="section-head"><div><h2>🧠 Stratégia</h2><p>Alapok, amit minden játékosnak tudnia kell</p></div></div>${STRAT.map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join("")}<div class="section-head"><div><h2>👑 Profi tippek</h2><p>${P?"Prémium tartalom feloldva":"Prémium csomag – 1 990 Ft / hó"}</p></div></div>${PRO.map(x=>`<div class="card ${P?"":"locked"}"><h3>${P?"":"🔒 "}${x[0]}</h3><p class="${P?"":"blur"}">${P?x[1]:"Ez a tipp a Prémium csomag része. Oldd fel a teljes profi tipp-gyűjteményt."}</p></div>`).join("")}${P?"":`<button class="btn" onclick="show('premium')">👑 Prémium feloldása – 1 990 Ft / hó</button>`}`}
+if(page==="premium"){app.innerHTML=`<div class="card" style="text-align:center"><span class="tag">👑 PRÉMIUM</span><h2 style="color:var(--gold2);font-family:Georgia,serif">Profi tippek</h2><div class="price">1 990 Ft <small style="font-size:14px;color:var(--muted)">/ hó</small></div>${isPrem()?`<p>✅ Prémium aktív eddig: <b class="gold-text">${new Date(premUntil).toLocaleDateString("hu-HU")}</b></p>`:""}</div>
+<div class="card"><h3>Mit kapsz?</h3><ul class="prem-list"><li>🧠 ${PRO.length} profi stratégiai tipp</li><li>🏆 Profi kvíz extra pontokkal – ez kell a legmagasabb rang eléréséhez</li><li>Hozzáférés a hónap végéig</li></ul></div>
+<div class="card"><h3>Így szerezheted meg</h3><ol class="prem-list"><li>Írj nekem Telegramon: <b>@odette_tutorial</b> – "Prémium"</li><li>Megbeszéljük a fizetés módját</li><li>Kapsz egy hozzáférési kódot</li><li>Írd be itt lent</li></ol><a class="btn" href="${TG}" target="_blank" rel="noopener">✈ Írok Telegramon</a><div class="code-row"><input id="pcode" placeholder="LA-2612-XXXXXXXX" autocapitalize="characters" aria-label="Hozzáférési kód"><button class="btn secondary" onclick="unlock()">Feloldás</button></div></div>
+<div class="card"><h3>1:1 edzés</h3><p>Személyre szabott edzés János Kovácstól – megbeszélés alapján, nincs fix ár.</p><a class="btn ghost" href="${TG}" target="_blank" rel="noopener">💬 Érdeklődöm</a></div>`}
 if(page==="lessons"){
 app.innerHTML=`<div class="section-head"><div><h2>📚 Tananyag</h2><p>Válaszd ki a leckét, tanulj és teljesítsd a feladatot!</p></div></div>`+
 lessons.map((l,i)=>`<div class="lesson"><span class="tag">${completed.includes(i)?"✓ Teljesítve":"Tananyag"}</span><h3 style="margin-top:10px">${l.title}</h3><p>${l.text}</p><p><b class="gold-text">🎯 Feladat:</b> ${l.task}</p><button class="btn ${completed.includes(i)?"ghost":""}" onclick="finish(${i})">${completed.includes(i)?"Teljesítve ✓":"Lecke teljesítése +20 pont"}</button></div>`).join("");
 }
 if(page==="quiz"){
-if(qi>=quiz.length){app.innerHTML=`<div class="card"><h2>🏆 Kvíz vége!</h2><p>Elért pontszám: ${score}/${quiz.length}</p><p>⭐ Akadémia pontok: ${points}</p><button class="btn" onclick="restartQuiz()">Új kvíz</button></div>`;return}
+if(curQ===null){app.innerHTML=`<div class="section-head"><div><h2>🧠 Kvízek</h2><p>Válassz kvízt, és gyűjts akadémia pontokat!</p></div></div>`+QZ.map((z,i)=>{const lk=z.prem&&!isPrem();return `<div class="card"><span class="tag">${z.prem?"👑 Prémium":"Ingyenes"}</span><h3 style="margin-top:10px">${z.t}</h3><p>${z.qs.length} kérdés · ${z.d}</p><button class="btn ${lk?"ghost":""}" onclick="startQuiz(${i})">${lk?"🔒 Feloldás Prémiummal":"Indítás →"}</button></div>`}).join("");return}
+if(qi>=quiz.length){app.innerHTML=`<div class="card"><h2>🏆 Kvíz vége!</h2><p>Elért pontszám: ${score}/${quiz.length}</p><p>⭐ Akadémia pontok: ${points}</p><p>${rankName()}</p><div class="share-row"><button class="btn" onclick="startQuiz(${curQ})">Újra</button><button class="btn ghost" onclick="show('quiz')">Vissza a kvízekhez</button></div></div>`;return}
 let q=quiz[qi];app.innerHTML=`<div class="card"><span class="tag">🧠 ${qi+1}/${quiz.length} kérdés</span><h3 style="margin-top:13px">${q.q}</h3>${q.a.map((a,i)=>`<button class="option" onclick="answer(${i})">${a}</button>`).join("")}<p id="feedback" aria-live="polite"></p><button class="btn" onclick="nextQ()">Következő kérdés →</button></div>`;
 }
 if(page==="progress"){
-app.innerHTML=`<div class="card"><h2 style="color:var(--gold2)">📈 Haladásod</h2><h3>${completed.length}/${lessons.length} lecke</h3><div class="progress"><div style="width:${completed.length/lessons.length*100}%"></div></div><p>⭐ Összes pont: <b class="gold-text">${points}</b></p><p class="small">A leckék teljesítésével és a kvízkérdések helyes megválaszolásával gyűjthetsz pontokat.</p></div><div class="card"><h3>Teljesített leckék</h3>${lessons.map((l,i)=>`<p>${completed.includes(i)?"✅":"◻"} ${l.title}</p>`).join("")}</div><button class="btn ghost" onclick="resetProgress()">Haladás visszaállítása</button>`;
+app.innerHTML=`<div class="card"><h2 style="color:var(--gold2)">📈 Haladásod</h2>${rankCard(true)}<h3>${completed.length}/${lessons.length} lecke</h3><div class="progress"><div style="width:${completed.length/lessons.length*100}%"></div></div><p>⭐ Összes pont: <b class="gold-text">${points}</b></p><p class="small">A leckék teljesítésével és a kvízkérdések helyes megválaszolásával gyűjthetsz pontokat.</p></div><div class="card"><h3>Teljesített leckék</h3>${lessons.map((l,i)=>`<p>${completed.includes(i)?"✅":"◻"} ${l.title}</p>`).join("")}</div><button class="btn ghost" onclick="resetProgress()">Haladás visszaállítása</button>`;
 }
 }
 function heroCard(h,i){return `<button class="hero-card" onclick="openHero(${i})"><div class="hero-art">${h.emoji}</div><div class="hero-info"><strong>${h.name}</strong><small>${h.role} · ${h.lane}</small><br><span class="tag">Útmutató megnyitása →</span></div></button>`}
@@ -208,9 +351,9 @@ function heroList(){return heroes.map((h,i)=>({h,i})).filter(x=>(heroFilter==="�
 function filterHeroes(){document.getElementById("heroResults").innerHTML=heroList()}
 function setFilter(f){heroFilter=f;render()}
 function finish(i){if(!completed.includes(i)){completed.push(i);points+=20;save()}render()}
-function answer(i){if(answered)return;answered=true;let c=quiz[qi].c,bs=document.querySelectorAll(".option");bs[i].classList.add(i===c?"correct":"wrong");if(i===c){score++;points+=10;save()}if(i!==c)bs[c].classList.add("correct");document.getElementById("feedback").textContent=i===c?"✓ Helyes válasz! +10 pont":"Nem ez a helyes válasz. A zöld jelöli a jó választ."}
+function answer(i){if(answered)return;answered=true;let c=quiz[qi].c,bs=document.querySelectorAll(".option"),gain=false;bs[i].classList.add(i===c?"correct":"wrong");if(i===c){score++;const k=QZ[curQ].id+":"+qi;if(!qd.includes(k)){qd.push(k);points+=10;gain=true}save()}if(i!==c)bs[c].classList.add("correct");document.getElementById("feedback").textContent=i===c?"✓ Helyes válasz!"+(gain?" +10 pont":" (ezért már kaptál pontot)"):"Nem ez a helyes válasz. A zöld jelöli a jó választ."}
 function nextQ(){if(!answered){document.getElementById("feedback").textContent="Előbb válassz egy választ!";return}qi++;answered=false;render()}
-function restartQuiz(){qi=0;score=0;answered=false;show("quiz")}
+
 function resetProgress(){if(confirm("Biztosan visszaállítod a leckéket és pontokat?")){completed=[];points=0;save();render()}}
 render();
 </script>
