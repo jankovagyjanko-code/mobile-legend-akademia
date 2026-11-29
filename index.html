@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080d1c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Legend Akadémia">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>Legend Akadémia – Ultimate Hero Academy</title>
 <style>
 :root{--bg:#080d1c;--panel:#101a31;--panel2:#14213d;--gold:#f4c85e;--gold2:#ffe9a6;--blue:#2768d9;--muted:#aebbd2;--line:#34476b;--green:#42d99a}
@@ -355,6 +361,7 @@ function answer(i){if(answered)return;answered=true;let c=quiz[qi].c,bs=document
 function nextQ(){if(!answered){document.getElementById("feedback").textContent="Előbb válassz egy választ!";return}qi++;answered=false;render()}
 
 function resetProgress(){if(confirm("Biztosan visszaállítod a leckéket és pontokat?")){completed=[];points=0;save();render()}}
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 render();
 </script>
 </body>
