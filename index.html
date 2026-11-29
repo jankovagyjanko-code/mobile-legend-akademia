@@ -18,7 +18,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(7,12,26,.94);backdrop-fi
 .brand-mark{font-size:30px;filter:drop-shadow(0 0 9px #e6b949)}
 .brand h1{font-family:Georgia,serif;font-size:20px;letter-spacing:1.5px;color:var(--gold2);margin:0}
 .brand p{margin:3px 0 0;color:#b9c9e6;font-size:10px;letter-spacing:2px}
-.menu-btn{border:1px solid #81672e;background:#111b31;color:var(--gold);border-radius:11px;padding:9px 12px}
+.menu-btn{border:1px solid #81672e;background:#111b31;color:var(--gold);border-radius:11px;padding:9px 12px;font-size:20px;line-height:1}
 main{max-width:1050px;margin:auto;padding:16px 14px 105px}
 .hero{position:relative;overflow:hidden;border:1px solid #927333;border-radius:22px;padding:28px 20px;background:linear-gradient(110deg,rgba(5,12,28,.98),rgba(17,42,83,.93) 58%,rgba(27,24,57,.95));box-shadow:0 12px 38px #0008}
 .hero:after{content:"⚔";position:absolute;right:4%;top:3%;font-size:clamp(100px,25vw,220px);color:#d9b45c;opacity:.10;transform:rotate(-18deg);pointer-events:none}
@@ -77,6 +77,16 @@ main{max-width:1050px;margin:auto;padding:16px 14px 105px}
 .nav button.active{color:var(--gold2);text-shadow:0 0 12px #f4c85e66}
 .nav span{display:block;font-size:20px;margin-bottom:3px}
 .footer-note{text-align:center;color:#71819f;font-size:11px;margin:25px 0 0}
+
+/* Oldalsó menü */
+.menu-bg{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity .25s}
+.menu-bg.open{opacity:1;pointer-events:auto}
+.menu-panel{position:fixed;top:0;right:0;bottom:0;width:78%;max-width:300px;z-index:40;background:#0b1429;border-left:1px solid #927333;padding:calc(70px + env(safe-area-inset-top)) 16px 20px;display:flex;flex-direction:column;gap:9px;transform:translateX(100%);transition:transform .25s;visibility:hidden}
+.menu-panel.open{transform:none;visibility:visible}
+.menu-panel button,.menu-panel a{display:block;text-align:left;text-decoration:none;background:#14213d;border:1px solid #40577f;color:#ffe9a6;border-radius:12px;padding:14px;font-size:16px}
+.menu-panel .menu-close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:auto;padding:8px 12px;color:var(--gold)}
+.menu-title{position:absolute;top:calc(20px + env(safe-area-inset-top));left:16px;margin:0;font-family:Georgia,serif;color:var(--gold2);letter-spacing:1px;font-size:16px}
+
 @media(min-width:650px){main{padding:22px 22px 110px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:42px 38px}.hero-art{height:130px}}
 @media(max-width:360px){.brand h1{font-size:17px}.grid{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr 1fr}.hero-info{padding:9px}}
 </style>
@@ -84,8 +94,21 @@ main{max-width:1050px;margin:auto;padding:16px 14px 105px}
 <body>
 <header><div class="head-inner">
   <div class="brand"><div class="brand-mark">♛</div><div><h1>LEGEND AKADÉMIA</h1><p>ULTIMATE HERO ACADEMY</p></div></div>
-  <button class="menu-btn" onclick="show('heroes')" aria-label="Hősök">☰</button>
+  <button class="menu-btn" id="menuBtn" onclick="toggleMenu()" aria-label="Menü" aria-expanded="false">☰</button>
 </div></header>
+
+<div class="menu-bg" id="menuBg" onclick="toggleMenu(false)"></div>
+<aside class="menu-panel" id="menuPanel" aria-label="Menü">
+  <p class="menu-title">MENÜ</p>
+  <button class="menu-close" onclick="toggleMenu(false)" aria-label="Bezár">✕</button>
+  <button onclick="show('home')">⌂ Főoldal</button>
+  <button onclick="show('heroes')">⚔ Hősök</button>
+  <button onclick="show('lessons')">▤ Leckék</button>
+  <button onclick="show('quiz')">✦ Kvíz</button>
+  <button onclick="show('progress')">♜ Haladás</button>
+  <a href="https://t.me/odette_tutorial" target="_blank" rel="noopener">✈ Telegram kapcsolat</a>
+</aside>
+
 <main id="app"></main>
 <nav class="nav">
 <button onclick="show('home')" id="nav-home"><span>⌂</span>Főoldal</button>
@@ -121,11 +144,21 @@ const heroes=[
 {name:"Franco",role:"Tank",lane:"Roam",emoji:"🛡️",style:"Pickoff, tömegirányítás és csapatvédelem.",spell:"Flicker vagy a csapatösszeállításhoz illő Roam spell.",emblem:"Tank – túlélésre és csapatsegítésre hangolva.",build:["Roam csizma","Fizikai / mágikus védelem","Csapatot segítő tárgy","Helyzetfüggő védelem","Életerő / ellenállás","Ellenfélhez igazított tárgy"],combo:"Horoggal elkapás → Ultimate a fontos célponton → csapattársak sebzésének biztosítása → védekező pozíció.",tip:"Ne csak horgot keress: védd a saját sebző hőseidet, és figyeld a térképet."},
 {name:"Miya",role:"Marksman",lane:"Gold",emoji:"🏹",style:"Tárgyakra építő, folyamatos alaptámadásos sebzés.",spell:"Flicker vagy Purify, az ellenfél tömegirányításától függően.",emblem:"Marksman – támadási sebesség és sebzés.",build:["Támadási sebesség","Kritikus sebzés","Fizikai sebzés","Életerőlopás / fenntarthatóság","Páncéltörés","Helyzetfüggő védelem"],combo:"Pozíció felvétele → alaptámadások → első képesség a sebzés fokozására → Ultimate menekülésre vagy újrapozicionálásra.",tip:"Maradj a csapatod mögött; a túlélésed a sebzésed fenntartásának feltétele."}
 ];
-let completed=JSON.parse(localStorage.getItem("la_done")||"[]");
-let points=Number(localStorage.getItem("la_points")||0);
+let completed=[];
+let points=0;
+try{completed=JSON.parse(localStorage.getItem("la_done")||"[]");points=Number(localStorage.getItem("la_points")||0)}catch(e){}
 let page="home",qi=0,score=0,answered=false,heroFilter="Összes",selectedHero=0;
 function save(){try{localStorage.setItem("la_done",JSON.stringify(completed));localStorage.setItem("la_points",String(points));}catch(e){}}
-function show(p){page=p;document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));let n=document.getElementById("nav-"+p);if(n)n.classList.add("active");render();window.scrollTo(0,0)}
+function toggleMenu(o){
+  const p=document.getElementById("menuPanel"),b=document.getElementById("menuBg");
+  const open=typeof o==="boolean"?o:!p.classList.contains("open");
+  p.classList.toggle("open",open);
+  b.classList.toggle("open",open);
+  document.getElementById("menuBtn").setAttribute("aria-expanded",open);
+  document.body.style.overflow=open?"hidden":"";
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")toggleMenu(false)});
+function show(p){toggleMenu(false);page=p;document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));let n=document.getElementById("nav-"+p);if(n)n.classList.add("active");render();window.scrollTo(0,0)}
 function openHero(i){selectedHero=i;page="heroDetail";render();window.scrollTo(0,0)}
 function render(){
 const app=document.getElementById("app");
