@@ -1,56 +1,99 @@
-
 <!DOCTYPE html>
 <html lang="hu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Legend Akadémia</title>
-<meta name="theme-color" content="#160b2b">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d1c">
+<title>Legend Akadémia – Ultimate Hero Academy</title>
 <style>
+:root{--bg:#080d1c;--panel:#101a31;--panel2:#14213d;--gold:#f4c85e;--gold2:#ffe9a6;--blue:#2768d9;--muted:#aebbd2;--line:#34476b;--green:#42d99a}
 *{box-sizing:border-box}
-body{margin:0;background:#10091d;color:#f5edff;font-family:Arial,sans-serif}
-header{padding:18px 16px;background:#1a102b;position:sticky;top:0;z-index:5;border-bottom:1px solid #392553}
-header h1{margin:0;color:#e8c879;font-size:23px}
-header p{margin:6px 0 0;color:#c4addf}
-main{padding:15px;padding-bottom:100px;max-width:750px;margin:auto}
-.card{background:#211431;border:1px solid #4b3269;border-radius:18px;padding:16px;margin-bottom:15px}
-.hero{background:linear-gradient(145deg,#321a55,#150c24);border:1px solid #a87bdb;text-align:center;padding:22px 15px}
-.hero h2{color:#f5d88b;font-size:25px}
-.btn{background:linear-gradient(135deg,#a15af5,#6734b8);color:white;border:0;border-radius:12px;padding:13px;font-weight:bold;width:100%;margin-top:8px;font-size:16px}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#203d77 0,#0b1429 38%,var(--bg) 75%);color:#f5f7ff;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+button,input{font:inherit}
 button{cursor:pointer}
-h2,h3{margin-top:5px}
-.tag{display:inline-block;background:#49305f;padding:6px 10px;border-radius:20px;color:#d9b8ff;font-size:12px}
-.lesson{border:1px solid #49315f;border-radius:14px;padding:14px;margin:12px 0;background:#190f28}
-.lesson p{line-height:1.6;color:#e1d4f1}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#1c102c;border-top:1px solid #49315f;display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:10}
-.nav button{background:none;border:0;color:#c5b0e1;font-size:11px;padding:6px 3px;flex:1}
-.nav button.active{color:#c28aff;font-weight:bold}
-.nav span{display:block;font-size:21px;margin-bottom:3px}
-.option{display:block;width:100%;text-align:left;background:#2b1c40;border:1px solid #624587;color:white;padding:13px;border-radius:12px;margin:8px 0}
-.option.correct{border-color:#43d68a;background:#164a35}
-.option.wrong{border-color:#ff6b7b;background:#542632}
-.small{color:#bda8d5;font-size:13px}
-.progress{background:#39264f;border-radius:20px;height:12px;overflow:hidden}
-.progress div{height:100%;background:linear-gradient(90deg,#9b53ef,#f0cf79);width:0}
+header{position:sticky;top:0;z-index:20;background:rgba(7,12,26,.94);backdrop-filter:blur(14px);border-bottom:1px solid #6b5528;padding:12px 16px}
+.head-inner{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{font-size:30px;filter:drop-shadow(0 0 9px #e6b949)}
+.brand h1{font-family:Georgia,serif;font-size:20px;letter-spacing:1.5px;color:var(--gold2);margin:0}
+.brand p{margin:3px 0 0;color:#b9c9e6;font-size:10px;letter-spacing:2px}
+.menu-btn{border:1px solid #81672e;background:#111b31;color:var(--gold);border-radius:11px;padding:9px 12px}
+main{max-width:1050px;margin:auto;padding:16px 14px 105px}
+.hero{position:relative;overflow:hidden;border:1px solid #927333;border-radius:22px;padding:28px 20px;background:linear-gradient(110deg,rgba(5,12,28,.98),rgba(17,42,83,.93) 58%,rgba(27,24,57,.95));box-shadow:0 12px 38px #0008}
+.hero:after{content:"⚔";position:absolute;right:4%;top:3%;font-size:clamp(100px,25vw,220px);color:#d9b45c;opacity:.10;transform:rotate(-18deg);pointer-events:none}
+.eyebrow,.tag{display:inline-block;border:1px solid #927333;background:#302818;color:var(--gold2);border-radius:30px;padding:6px 10px;font-size:11px;letter-spacing:.7px}
+.hero h2{font-family:Georgia,serif;font-size:clamp(28px,6vw,48px);line-height:1.06;margin:16px 0 8px;color:#ffe29a;text-shadow:0 3px 18px #e0a52b55}
+.hero p{color:#d5e0f5;line-height:1.55;max-width:540px}
+.gold-text{color:var(--gold)}
+.btn{border:1px solid #ffe08a;border-radius:12px;background:linear-gradient(135deg,#ffe28b,#c88c24);color:#171321;font-weight:800;padding:12px 16px;box-shadow:0 4px 18px #e3ad3b38}
+.btn.secondary{background:linear-gradient(135deg,#183d78,#122344);border-color:#5f8ee1;color:#f5f8ff;box-shadow:none}
+.btn.ghost{background:#121d34;border-color:#53698e;color:#eaf0ff;box-shadow:none}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:26px 2px 13px}
+.section-head h2{font-family:Georgia,serif;color:var(--gold2);font-size:21px;margin:0}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.feature,.card,.hero-card,.lesson{background:linear-gradient(145deg,#172746,#0f192e);border:1px solid var(--line);border-radius:16px;padding:15px;box-shadow:0 8px 20px #0003}
+.feature{display:flex;align-items:center;gap:12px;text-align:left;color:#fff;width:100%;min-height:88px}
+.feature .ico{font-size:27px;color:var(--gold);width:38px;text-align:center}
+.feature b{display:block;color:var(--gold2);margin-bottom:4px}
+.feature small{color:var(--muted);line-height:1.3}
+.search-row{display:flex;gap:8px;margin:14px 0}
+.search-row input{min-width:0;flex:1;background:#0b1428;border:1px solid #53698e;border-radius:12px;padding:13px;color:white;outline:none}
+.search-row input:focus{border-color:var(--gold)}
+.hero-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.hero-card{padding:0;overflow:hidden;cursor:pointer;text-align:left;color:white;transition:transform .15s,border-color .15s}
+.hero-card:active{transform:scale(.98)}
+.hero-art{height:104px;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle at 50% 30%,#4776c5,#1c2a52 60%,#11192e);border-bottom:1px solid #8a713d}
+.hero-info{padding:11px}
+.hero-info strong{display:block;font-size:16px}
+.hero-info small{color:var(--muted)}
+.hero-info .tag{margin-top:8px;font-size:10px;padding:4px 8px}
+.card h3,.lesson h3{margin:0 0 8px;color:var(--gold2)}
+.card p,.lesson p{color:#d1dced;line-height:1.55}
+.small{color:var(--muted);font-size:12px;line-height:1.5}
+.pill-row{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.pill{background:#253756;border:1px solid #4d6388;border-radius:30px;padding:6px 9px;font-size:11px;color:#dce7ff}
+.item-row{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
+.item{background:#0b1428;border:1px solid #5b6d91;border-radius:12px;padding:10px;min-width:78px;text-align:center;flex:1}
+.item span{display:block;font-size:24px;margin-bottom:5px}
+.item b{font-size:11px;color:#ffe5a0}
+.detail-block{border-top:1px solid #34476b;padding-top:13px;margin-top:13px}
+.detail-block h4{color:var(--gold);margin:0 0 7px}
+.detail-block p{margin:6px 0}
+.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 10px}
+.tabs button{white-space:nowrap;background:#111d34;color:#c9d7f0;border:1px solid #40577f;border-radius:20px;padding:9px 12px;font-size:12px}
+.tabs button.active{background:#493719;color:#ffe7a4;border-color:#d6aa4c}
+.lesson{margin:11px 0}
+.lesson p{margin:9px 0}
+.progress{background:#273650;border-radius:20px;height:11px;overflow:hidden}
+.progress div{height:100%;background:linear-gradient(90deg,#3879e7,#ffe08a);width:0}
+.option{display:block;width:100%;text-align:left;background:#1a2a47;border:1px solid #52698e;color:white;padding:13px;border-radius:12px;margin:8px 0}
+.option.correct{border-color:var(--green);background:#164432}
+.option.wrong{border-color:#ff7180;background:#512531}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:space-around;gap:2px;background:rgba(7,12,26,.97);border-top:1px solid #8a713d;padding:7px 4px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}
+.nav button{flex:1;border:0;background:none;color:#aab8d2;font-size:10px;padding:5px 1px}
+.nav button.active{color:var(--gold2);text-shadow:0 0 12px #f4c85e66}
+.nav span{display:block;font-size:20px;margin-bottom:3px}
+.footer-note{text-align:center;color:#71819f;font-size:11px;margin:25px 0 0}
+@media(min-width:650px){main{padding:22px 22px 110px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:42px 38px}.hero-art{height:130px}}
+@media(max-width:360px){.brand h1{font-size:17px}.grid{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr 1fr}.hero-info{padding:9px}}
 </style>
 </head>
 <body>
-
-<header>
-<h1>🏆 Legend Akadémia</h1>
-<p>Tanulj • Fejlődj • Legyél legendás!</p>
-</header>
-
+<header><div class="head-inner">
+  <div class="brand"><div class="brand-mark">♛</div><div><h1>LEGEND AKADÉMIA</h1><p>ULTIMATE HERO ACADEMY</p></div></div>
+  <button class="menu-btn" onclick="show('heroes')" aria-label="Hősök">☰</button>
+</div></header>
 <main id="app"></main>
-
 <nav class="nav">
-<button onclick="show('home')" id="nav-home"><span>🏠</span>Home</button>
-<button onclick="show('lessons')" id="nav-lessons"><span>📚</span>Leckék</button>
-<button onclick="show('quiz')" id="nav-quiz"><span>🧩</span>Kvíz</button>
-<button onclick="show('heroes')" id="nav-heroes"><span>🦸</span>Hősök</button>
-<button onclick="show('progress')" id="nav-progress"><span>📈</span>Haladás</button>
+<button onclick="show('home')" id="nav-home"><span>⌂</span>Főoldal</button>
+<button onclick="show('heroes')" id="nav-heroes"><span>⚔</span>Hősök</button>
+<button onclick="show('lessons')" id="nav-lessons"><span>▤</span>Leckék</button>
+<button onclick="show('quiz')" id="nav-quiz"><span>✦</span>Kvíz</button>
+<button onclick="show('progress')" id="nav-progress"><span>♜</span>Haladás</button>
 </nav>
-
 <script>
 const lessons=[
 {title:"1. A Mobile Legends alapjai",text:"A játék célja az ellenfél bázisának elpusztítása. Ne csak a kill-eket keresd! A tornyok, a Turtle, a Lord és a csapatmunka segít megnyerni a mérkőzést.",task:"Egy meccsben figyeld meg, mikor érdemes egy kill helyett tornyot támadni."},
@@ -61,7 +104,6 @@ const lessons=[
 {title:"6. Csapatharcok",text:"Ne ugorj be elsőként, ha nem tank vagy kezdeményező hős vagy. Figyeld az ellenfél képességeit, és várd ki a megfelelő pillanatot.",task:"Csapatharcban próbáld a legveszélyesebb ellenfelet támadni, de ne áldozd fel magad ok nélkül."},
 {title:"7. Rank és mentális fejlődés",text:"Ne tilt után játssz. Ha több vereséged van egymás után, tarts szünetet. A fejlődéshez elemezd a hibáidat, ne csak a csapattársakat hibáztasd.",task:"Egy vereség után írj le egy hibát, amin a következő meccsen javítani fogsz."}
 ];
-
 const quiz=[
 {q:"Mi a legfontosabb cél a Mobile Legendsben?",a:["A legtöbb kill","Az ellenfél bázisának elpusztítása","Folyamatos harc"],c:1},
 {q:"Mit csinálj, ha eltűnik az ellenfél a minimapról?",a:["Menj előre gondolkodás nélkül","Figyelmeztess és játssz óvatosabban","Kezdj egyedül Lordot"],c:1},
@@ -69,99 +111,74 @@ const quiz=[
 {q:"Mikor érdemes objektívet támadni?",a:["Mindig egyedül","Ha megfelelő a helyzet és a csapat támogat","Amikor minden ellenfél életben van és a közelben"],c:1},
 {q:"Mit tegyél több vereség után?",a:["Dühből folytasd","Tarts szünetet és elemezd a hibákat","Hagyd figyelmen kívül a játékot"],c:1}
 ];
-
+// Az itt szereplő hősprofilok oktatási minták. A pontos tárgybuildet és emblémát
+// frissítsd a játék aktuális verziójához és az ellenfél összeállításához.
+const heroes=[
+{name:"Lancelot",role:"Assassin",lane:"Jungle",emoji:"🤺",style:"Mobilis, gyors belépés és kivonulás.",spell:"Retribution (Jungle szerepben).",emblem:"Assassin – mozgékonyságra és sebzésre hangolva.",build:["Jungle cipő","Sebzés tárgy","Átütés","Kritikus / burst","Helyzetfüggő védelem","Késői játék tárgy"],combo:"Jelöld ki a célpontot → használd a mobilitási képességet a megfelelő irányban → sebzéskombó → Ultimate → vonulj ki, ha elfogyott az előny.",tip:"Ne használd el minden mozgási lehetőségedet a belépéshez; hagyj menekülési útvonalat."},
+{name:"Fanny",role:"Assassin",lane:"Jungle",emoji:"🪽",style:"Nagy gyakorlást igénylő, falak között mozgó hős.",spell:"Retribution (Jungle szerepben).",emblem:"Assassin – a gyors kiiktatást támogató összeállítás.",build:["Jungle cipő","Energia / sebzés szinergia","Átütés","Burst sebzés","Helyzetfüggő védelem","Késői játék tárgy"],combo:"Falhoz igazított kábelmozgás → célpont megközelítése → képességek és alaptámadás → biztonságos visszavonulás.",tip:"Gyakorold először gyakorló módban a mozgást és az energia kezelését."},
+{name:"Ling",role:"Assassin",lane:"Jungle",emoji:"🗡️",style:"Falakon közlekedő, gyors célpontválasztás.",spell:"Retribution (Jungle szerepben).",emblem:"Assassin – mobilitás és burst sebzés.",build:["Jungle cipő","Kritikus sebzés","Fizikai támadás","Átütés","Helyzetfüggő védelem","Késői játék tárgy"],combo:"Falról közelítés → képesség a célpontra → Ultimate a megfelelő pillanatban → jelölések / kardok kihasználása → kivonulás.",tip:"Figyeld az energiádat és ne kezdeményezz, ha a csapatod nem tud követni."},
+{name:"Hayabusa",role:"Assassin",lane:"Jungle",emoji:"🥷",style:"Egy célpont gyors levadászása és biztonságos kivonulás.",spell:"Retribution (Jungle szerepben).",emblem:"Assassin – burst és mozgékonyság.",build:["Jungle cipő","Fizikai sebzés","Átütés","Cooldown / sebzés","Helyzetfüggő védelem","Késői játék tárgy"],combo:"Árnyékok elhelyezése → képességek a célpont megjelölésére → Ultimate elszigetelt ellenfélen → visszatérés az árnyékhoz.",tip:"Az Ultimate hatékonysága csökkenhet, ha több ellenfél áll közel egymáshoz."},
+{name:"Franco",role:"Tank",lane:"Roam",emoji:"🛡️",style:"Pickoff, tömegirányítás és csapatvédelem.",spell:"Flicker vagy a csapatösszeállításhoz illő Roam spell.",emblem:"Tank – túlélésre és csapatsegítésre hangolva.",build:["Roam csizma","Fizikai / mágikus védelem","Csapatot segítő tárgy","Helyzetfüggő védelem","Életerő / ellenállás","Ellenfélhez igazított tárgy"],combo:"Horoggal elkapás → Ultimate a fontos célponton → csapattársak sebzésének biztosítása → védekező pozíció.",tip:"Ne csak horgot keress: védd a saját sebző hőseidet, és figyeld a térképet."},
+{name:"Miya",role:"Marksman",lane:"Gold",emoji:"🏹",style:"Tárgyakra építő, folyamatos alaptámadásos sebzés.",spell:"Flicker vagy Purify, az ellenfél tömegirányításától függően.",emblem:"Marksman – támadási sebesség és sebzés.",build:["Támadási sebesség","Kritikus sebzés","Fizikai sebzés","Életerőlopás / fenntarthatóság","Páncéltörés","Helyzetfüggő védelem"],combo:"Pozíció felvétele → alaptámadások → első képesség a sebzés fokozására → Ultimate menekülésre vagy újrapozicionálásra.",tip:"Maradj a csapatod mögött; a túlélésed a sebzésed fenntartásának feltétele."}
+];
 let completed=JSON.parse(localStorage.getItem("la_done")||"[]");
 let points=Number(localStorage.getItem("la_points")||0);
-let page="home",qi=0,score=0,answered=false;
-
-function save(){
-localStorage.setItem("la_done",JSON.stringify(completed));
-localStorage.setItem("la_points",points);
-}
-
-function show(p){
-page=p;
-document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
-let nav=document.getElementById("nav-"+p);
-if(nav)nav.classList.add("active");
-render();
-window.scrollTo(0,0);
-}
-
+let page="home",qi=0,score=0,answered=false,heroFilter="Összes",selectedHero=0;
+function save(){try{localStorage.setItem("la_done",JSON.stringify(completed));localStorage.setItem("la_points",String(points));}catch(e){}}
+function show(p){page=p;document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));let n=document.getElementById("nav-"+p);if(n)n.classList.add("active");render();window.scrollTo(0,0)}
+function openHero(i){selectedHero=i;page="heroDetail";render();window.scrollTo(0,0)}
 function render(){
-let app=document.getElementById("app");
-
+const app=document.getElementById("app");
 if(page==="home"){
-app.innerHTML=`
-<div class="card hero">
-<span class="tag">✨ MOBILE LEGENDS TANULÓKÖZPONT</span>
-<h2>LEGEND AKADÉMIA</h2>
-<p>Fejlődj játékosként, tanulj taktikát és építsd a tudásod!</p>
-<button class="btn" onclick="show('lessons')">📚 Kezdjük a tanulást</button>
+app.innerHTML=`<section class="hero"><span class="eyebrow">✦ MOBILE LEGENDS TANULÓKÖZPONT</span><h2>TANULJ. FEJLŐDJ.<br><span class="gold-text">NYERJ!</span></h2><p>Építs tudatos játékot hősönkénti útmutatókkal, buildekkel, emblémákkal, Battle Spellekkel és kombókkal.</p><button class="btn" onclick="show('heroes')">Hősválasztó megnyitása →</button></section>
+<div class="section-head"><div><h2>Akadémia központ</h2><p>Minden fontos útmutató egy helyen</p></div></div>
+<div class="grid">
+<button class="feature" onclick="show('heroes')"><span class="ico">⚔</span><span><b>Hősválasztó</b><small>Keress hőst és nézd meg az útmutatót</small></span></button>
+<button class="feature" onclick="show('heroes')"><span class="ico">♜</span><span><b>Build útmutató</b><small>Tárgyak és helyzetfüggő tippek</small></span></button>
+<button class="feature" onclick="show('heroes')"><span class="ico">✦</span><span><b>Emblémák & Spellek</b><small>Ajánlások szerepkör szerint</small></span></button>
+<button class="feature" onclick="show('heroes')"><span class="ico">⚡</span><span><b>Kombók & Taktikák</b><small>Gyakorlati játékmenet</small></span></button>
 </div>
-<div class="card">
-<h3>🔥 Heti kihívás</h3>
-<p>Mentális fejlődés</p>
-<p>Játssz tudatosan 3 mérkőzést! Figyeld a minimapot, a farmot és az objektíveket.</p>
-<button class="btn" onclick="show('lessons')">Kihívás megtekintése</button>
-</div>
-<div class="card">
-<h3>📊 Saját fejlődésed</h3>
-<p>${completed.length}/${lessons.length} lecke teljesítve</p>
-<div class="progress"><div style="width:${completed.length/lessons.length*100}%"></div></div>
-<p>⭐ Pontjaid: ${points}</p>
-<button class="btn" onclick="show('progress')">Haladásom</button>
-</div>`;
+<div class="section-head"><div><h2>✧ Népszerű hősök</h2><p>Válassz hőst az útmutató megnyitásához</p></div><button class="btn ghost" onclick="show('heroes')">Mind →</button></div>
+<div class="hero-grid">${heroes.slice(0,4).map((h,i)=>heroCard(h,i)).join("")}</div>
+<div class="section-head"><div><h2>Saját fejlődésed</h2><p>Lépésről lépésre a jobb játékért</p></div></div>
+<div class="card"><p>${completed.length}/${lessons.length} lecke teljesítve</p><div class="progress"><div style="width:${completed.length/lessons.length*100}%"></div></div><p>⭐ Akadémia pontok: <b class="gold-text">${points}</b></p><button class="btn secondary" onclick="show('progress')">Haladás megtekintése</button></div>`;
 }
-
-if(page==="lessons"){
-app.innerHTML=`<h2>📚 Tananyag</h2><p class="small">Válaszd ki a leckét, tanulj és teljesítsd a feladatot!</p>`+
-lessons.map((l,i)=>`<div class="lesson"><span class="tag">${completed.includes(i)?"✅ Teljesítve":"📖 Tananyag"}</span><h3>${l.title}</h3><p>${l.text}</p><p><b>🎯 Feladat:</b> ${l.task}</p><button class="btn" onclick="finish(${i})">${completed.includes(i)?"Újra teljesítem":"Lecke teljesítése"}</button></div>`).join("");
-}
-
-if(page==="quiz"){
-if(qi>=quiz.length){
-app.innerHTML=`<div class="card"><h2>🏆 Kvíz vége!</h2><p>Elért pontszám: ${score}/${quiz.length}</p><p>⭐ Akadémia pontok: ${points}</p><button class="btn" onclick="restartQuiz()">Új kvíz</button></div>`;
-return;
-}
-let q=quiz[qi];
-app.innerHTML=`<div class="card"><span class="tag">🧠 ${qi+1}/${quiz.length} kérdés</span><h3>${q.q}</h3>${q.a.map((a,i)=>`<button class="option" onclick="answer(${i})">${a}</button>`).join("")}<p id="feedback"></p><button class="btn" onclick="nextQ()">Következő kérdés</button></div>`;
-}
-
 if(page==="heroes"){
-app.innerHTML=`<h2>🦸 Hősök</h2>
-<div class="lesson"><h3>🛡️ Tank</h3><p>Védd a csapatot, kezdeményezz harcot, és fogd fel az ellenfél sebzését.</p></div>
-<div class="lesson"><h3>⚔️ Fighter</h3><p>Harcolj közelről, tartsd a lane-t, és keresd a megfelelő pillanatot a belépésre.</p></div>
-<div class="lesson"><h3>🔮 Mage</h3><p>Használd a képességeidet távolról, és figyeld a pozíciódat.</p></div>
-<div class="lesson"><h3>🏹 Marksman</h3><p>Farmolj, szerezz tárgyakat, és csapatharcban maradj biztonságos távolságban.</p></div>
-<div class="lesson"><h3>🗡️ Assassin</h3><p>Keresd a gyenge célpontokat, és a megfelelő pillanatban támadj.</p></div>
-<div class="lesson"><h3>💚 Support</h3><p>Segíts a csapatnak gyógyítással, védelemmel vagy irányítással.</p></div>`;
+app.innerHTML=`<div class="section-head"><div><h2>⚔ Hősválasztó</h2><p>Válassz hőst a teljes útmutatóhoz</p></div></div>
+<div class="search-row"><input id="heroSearch" placeholder="Keresd a kedvenc hősödet..." oninput="filterHeroes()" aria-label="Hős keresése"></div>
+<div class="tabs">${["Összes","Assassin","Tank","Marksman","Fighter","Mage","Support"].map(x=>`<button class="${heroFilter===x?"active":""}" onclick="setFilter('${x}')">${x}</button>`).join("")}</div>
+<div id="heroResults" class="hero-grid">${heroList()}</div>
+<p class="footer-note">Az útmutatók kiindulópontok; a buildet mindig igazítsd az aktuális frissítéshez és az ellenfélhez.</p>`;
 }
-
+if(page==="heroDetail"){
+const h=heroes[selectedHero];
+app.innerHTML=`<button class="btn ghost" onclick="show('heroes')">← Vissza a hősökhöz</button>
+<div class="card" style="margin-top:13px;text-align:center"><div style="font-size:64px">${h.emoji}</div><span class="tag">${h.role} · ${h.lane}</span><h2 style="color:var(--gold2);font-family:Georgia,serif">${h.name}</h2><p>${h.style}</p></div>
+<div class="card"><h3>⚔ Ajánlott Build</h3><p class="small">Kiinduló tárgysorrend – az ellenfél csapatához és a játék aktuális verziójához igazítsd.</p><div class="item-row">${h.build.map((x,i)=>`<div class="item"><span>${["👢","⚔️","💠","🗡️","🛡️","✨"][i]}</span><b>${i+1}. ${x}</b></div>`).join("")}</div></div>
+<div class="card"><div class="detail-block"><h4>🛡 Embléma</h4><p>${h.emblem}</p></div><div class="detail-block"><h4>✨ Battle Spell</h4><p>${h.spell}</p></div><div class="detail-block"><h4>🔥 Kombó</h4><p>${h.combo}</p></div><div class="detail-block"><h4>🎯 Játéktaktika</h4><p>${h.tip}</p></div></div>
+<div class="card"><h3>Fontos megjegyzés</h3><p class="small">Ez egy általános oktatási ajánlás, nem garantált meta-build. A pontos tárgynevek, sorrend, emblématalentek és spell-választás változhatnak frissítés, ellenfél és csapatszerep szerint.</p></div>`;
+}
+if(page==="lessons"){
+app.innerHTML=`<div class="section-head"><div><h2>📚 Tananyag</h2><p>Válaszd ki a leckét, tanulj és teljesítsd a feladatot!</p></div></div>`+
+lessons.map((l,i)=>`<div class="lesson"><span class="tag">${completed.includes(i)?"✓ Teljesítve":"Tananyag"}</span><h3 style="margin-top:10px">${l.title}</h3><p>${l.text}</p><p><b class="gold-text">🎯 Feladat:</b> ${l.task}</p><button class="btn ${completed.includes(i)?"ghost":""}" onclick="finish(${i})">${completed.includes(i)?"Teljesítve ✓":"Lecke teljesítése +20 pont"}</button></div>`).join("");
+}
+if(page==="quiz"){
+if(qi>=quiz.length){app.innerHTML=`<div class="card"><h2>🏆 Kvíz vége!</h2><p>Elért pontszám: ${score}/${quiz.length}</p><p>⭐ Akadémia pontok: ${points}</p><button class="btn" onclick="restartQuiz()">Új kvíz</button></div>`;return}
+let q=quiz[qi];app.innerHTML=`<div class="card"><span class="tag">🧠 ${qi+1}/${quiz.length} kérdés</span><h3 style="margin-top:13px">${q.q}</h3>${q.a.map((a,i)=>`<button class="option" onclick="answer(${i})">${a}</button>`).join("")}<p id="feedback" aria-live="polite"></p><button class="btn" onclick="nextQ()">Következő kérdés →</button></div>`;
+}
 if(page==="progress"){
-app.innerHTML=`<div class="card"><h2>📈 Haladásod</h2><h3>${completed.length}/${lessons.length} lecke</h3><div class="progress"><div style="width:${completed.length/lessons.length*100}%"></div></div><p>⭐ Összes pont: ${points}</p><p>🧠 Kvízpontok és leckék teljesítésével fejlődsz.</p></div><div class="card"><h3>Teljesített leckék</h3>${lessons.map((l,i)=>`<p>${completed.includes(i)?"✅":"⬜"} ${l.title}</p>`).join("")}</div>`;
+app.innerHTML=`<div class="card"><h2 style="color:var(--gold2)">📈 Haladásod</h2><h3>${completed.length}/${lessons.length} lecke</h3><div class="progress"><div style="width:${completed.length/lessons.length*100}%"></div></div><p>⭐ Összes pont: <b class="gold-text">${points}</b></p><p class="small">A leckék teljesítésével és a kvízkérdések helyes megválaszolásával gyűjthetsz pontokat.</p></div><div class="card"><h3>Teljesített leckék</h3>${lessons.map((l,i)=>`<p>${completed.includes(i)?"✅":"◻"} ${l.title}</p>`).join("")}</div><button class="btn ghost" onclick="resetProgress()">Haladás visszaállítása</button>`;
 }
 }
-
-function finish(i){
-if(!completed.includes(i)){completed.push(i);points+=20;save();}
-render();
-}
-
-function answer(i){
-if(answered)return;
-answered=true;
-let correct=quiz[qi].c;
-let buttons=document.querySelectorAll(".option");
-buttons[i].classList.add(i===correct?"correct":"wrong");
-if(i===correct){score++;points+=10;save();}
-if(i!==correct)buttons[correct].classList.add("correct");
-document.getElementById("feedback").innerHTML=i===correct?"✅ Helyes válasz! +10 pont":"❌ Nem ez a helyes. A zöld a jó válasz.";
-}
-
-function nextQ(){qi++;answered=false;render();}
-function restartQuiz(){qi=0;score=0;answered=false;show("quiz");}
-
+function heroCard(h,i){return `<button class="hero-card" onclick="openHero(${i})"><div class="hero-art">${h.emoji}</div><div class="hero-info"><strong>${h.name}</strong><small>${h.role} · ${h.lane}</small><br><span class="tag">Útmutató megnyitása →</span></div></button>`}
+function heroList(){return heroes.map((h,i)=>({h,i})).filter(x=>(heroFilter==="Összes"||x.h.role===heroFilter)&&x.h.name.toLowerCase().includes((document.getElementById("heroSearch")?.value||"").toLowerCase())).map(x=>heroCard(x.h,x.i)).join("")||`<div class="empty">Nincs találat. Próbálj másik hősnevet!</div>`}
+function filterHeroes(){document.getElementById("heroResults").innerHTML=heroList()}
+function setFilter(f){heroFilter=f;render()}
+function finish(i){if(!completed.includes(i)){completed.push(i);points+=20;save()}render()}
+function answer(i){if(answered)return;answered=true;let c=quiz[qi].c,bs=document.querySelectorAll(".option");bs[i].classList.add(i===c?"correct":"wrong");if(i===c){score++;points+=10;save()}if(i!==c)bs[c].classList.add("correct");document.getElementById("feedback").textContent=i===c?"✓ Helyes válasz! +10 pont":"Nem ez a helyes válasz. A zöld jelöli a jó választ."}
+function nextQ(){if(!answered){document.getElementById("feedback").textContent="Előbb válassz egy választ!";return}qi++;answered=false;render()}
+function restartQuiz(){qi=0;score=0;answered=false;show("quiz")}
+function resetProgress(){if(confirm("Biztosan visszaállítod a leckéket és pontokat?")){completed=[];points=0;save();render()}}
 render();
 </script>
 </body>
